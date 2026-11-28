@@ -68,11 +68,13 @@ iframe.map{width:100%;height:280px;border:0;border-radius:16px;background:#dbeaf
 .closeBtn{float:left;background:#fff;color:#062b4a;border:none;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;font-family:inherit}
 a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--sea);color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:800}
 .depthBar{height:14px;background:linear-gradient(90deg,#7dd3fc,#0369a1,#082f49);border-radius:99px;position:relative;margin:10px 0 4px}
+.seaMap{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#075985}
+.seaMap text{font-family:'Heebo',sans-serif}
 </style>
 </head>
 <body>
 <header class="hero">
-<span class="badge">⚓ מראש הנקרה ועד אילת • 25 אתרים</span>
+<span class="badge">⚓ מראש הנקרה ועד אילת • 32 אתרים</span>
 <h1>שביל הים בצלילה <span class="boat" id="boatIcon">⛵</span></h1>
 <p>הסירה יוצאת מהנקרות של ראש הנקרה ומפליגה דרומה לאורך חופי הים התיכון — ועוצרת בכל אתר צלילה. לחצו על תחנה במסע או על כרטיס אתר כדי לראות מפת הגעה ואת המסלול הימי מתחת למים, מרגע הירידה למים ועד היציאה.</p>
 </header>
@@ -86,13 +88,13 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--se
 <button class="sailBtn" id="nextBtn">⛵ הפלג לאתר הבא</button>
 </div>
 
-<section class="coastWrap"><div class="coastPanel"><h2>🗺️ מפת החוף — מסע הסירה מהנקרות לאילת</h2><p style="margin:0;opacity:.92;line-height:1.6">מפה מסוגננת של חוף ישראל: הים משמאל, החוף מימין. הסירה ⛵ שטה מתחנה לתחנה — לחצו על מספר תחנה במפה כדי לפתוח את האתר, או על ״הפלג לאתר הבא״.</p><div class="coastMap" id="coastMap"><svg class="coastSvg" viewBox="0 0 100 560" preserveAspectRatio="none" aria-hidden="true"><path d="M55 0 C48 70,60 130,52 200 C46 260,58 320,50 390 C44 440,52 500,48 560 L100 560 L100 0 Z" fill="#ffe9a8" opacity="0.95"/><path d="M55 0 C48 70,60 130,52 200 C46 260,58 320,50 390 C44 440,52 500,48 560" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8"/></svg><div class="mapBoat" id="mapBoat">⛵</div></div><small style="opacity:.85">המיקומים במפה סכמטיים לפי סדר גאוגרפי מצפון לדרום • אילת (תחנות 20–25) מקובצת בתחתית המפה בים סוף • לניווט מדויק השתמשו במפת ההגעה שבכל אתר</small></div></section>
+<section class="coastWrap"><div class="coastPanel"><h2>🗺️ מפת החוף — מסע הסירה מהנקרות לאילת</h2><p style="margin:0;opacity:.92;line-height:1.6">מפה מסוגננת של חוף ישראל: הים משמאל, החוף מימין. הסירה ⛵ שטה מתחנה לתחנה — לחצו על מספר תחנה במפה כדי לפתוח את האתר, או על ״הפלג לאתר הבא״.</p><div class="coastMap" id="coastMap"><svg class="coastSvg" viewBox="0 0 100 560" preserveAspectRatio="none" aria-hidden="true"><path d="M55 0 C48 70,60 130,52 200 C46 260,58 320,50 390 C44 440,52 500,48 560 L100 560 L100 0 Z" fill="#ffe9a8" opacity="0.95"/><path d="M55 0 C48 70,60 130,52 200 C46 260,58 320,50 390 C44 440,52 500,48 560" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8"/></svg><div class="mapBoat" id="mapBoat">⛵</div></div><small style="opacity:.85">המיקומים במפה סכמטיים לפי סדר גאוגרפי מצפון לדרום • אילת (תחנות 20–32) מקובצת בתחתית המפה בים סוף • לניווט מדויק השתמשו במפת ההגעה שבכל אתר</small></div></section>
 
 <div class="safety"><div class="safetyBox"><strong>⚠️ הערת בטיחות חשובה:</strong> זהו מדריך תכנון בלבד ואינו תחליף למדריך מוסמך. עומקים, זרמים, ראות, הגבלות כניסה ותיאומים (למשל מול חיל הים או רשות הטבע והגנים) משתנים — יש לוודא תנאים, ציוד והיתרים מול מועדון הצלילה המקומי לפני כל צלילה. אין לצלול לבד ואין לחרוג ממגבלות ההסמכה שלכם.</div></div>
 
 <main class="layout">
 <aside class="journey"><h2>🗺️ מסע הסירה</h2><p style="color:var(--muted);margin:0;line-height:1.5">מצפון לדרום — הים התיכון, ואז הקפיצה לאילת וים סוף.</p><div class="trackLine" id="trackLine"></div></aside>
-<section><div class="cards" id="cards"></div><p id="count" style="color:var(--muted);padding:10px 2px"></p></section>
+<section><div class="cards" id="cards"></div><p id="count" style="color:var(--muted);padding:10px 2px"></p><p style="color:var(--muted);font-size:12px;padding:0 2px">מקור נתוני אתרי אילת: מרכז הצלילה מנטה ישרוטל</p></section>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
@@ -118,17 +120,24 @@ var SITES=[
 {id:17,name:"פלמחים",area:"חוף פלמחים",depth:16,depthLabel:"עד 16 מ'",tracks:[1,2,4],entry:"חוף",season:"כל השנה",hl:"ריף כורכר ארוך, קשתות ומעברים קטנים, להקות ברקודות.",lat:31.93,lng:34.69,color:"#0891b2",route:["כניסה מהחוף ושחייה לריף הכורכר.","ירידה ל-10 מ' וסיור בין הקשתות.","המשך לאורך הריף עד 16 מ'.","חזרה בעומק 8 מ' לאורך אותו קו.","יציאה בנקודת הכניסה."]},
 {id:18,name:"ריפי אשדוד",area:"מול חופי אשדוד",depth:20,depthLabel:"עד 20 מ'",tracks:[2],entry:"סירה",season:"ראות משתנה; קיץ מומלץ",hl:"ריפים טבעיים ומלאכותיים מול אשדוד, פחות צפוף מהאתרים הצפוניים.",lat:31.82,lng:34.62,color:"#0369a1",route:["ירידה מהסירה אל הריף ב-14 מ'.","סיור הקפי סביב גושי הריף הראשיים.","העמקה עד 20 מ' בצד החיצוני.","עלייה הדרגתית תוך הקפה שנייה רדודה.","עצירת בטיחות וחזרה לסירה."]},
 {id:19,name:"אשקלון",area:"מול חוף אשקלון / המרינה",depth:18,depthLabel:"עד 18 מ'",tracks:[1,2],entry:"סירה / חוף",season:"כל השנה",hl:"התחנה האחרונה בים התיכון לפני הקפיצה לאילת — ריפים ושרידי נמל עתיק.",lat:31.68,lng:34.55,color:"#0284c7",route:["כניסה מהמרינה / ירידה מהסירה לריף ב-12 מ'.","סיור לאורך הריף ושרידי המבנים.","העמקה מרבית 18 מ'.","חזרה רדודה לאורך קו החוף התת-ימי.","יציאה בנקודת ההתחלה."]},
-{id:20,name:"שמורת חוף האלמוגים — אילת",area:"אילת — החוף הדרומי",depth:18,depthLabel:"עד 18 מ' (במסלול המסומן)",tracks:[1,4],entry:"חוף — מהמזחים המסומנים",season:"כל השנה; כניסה בתשלום לרשות הטבע והגנים, מסלולים מסומנים בלבד",hl:"שונית האלמוגים הצפונית בעולם: גני אלמוגים, דגי שונית צבעוניים וראות פנטסטית.",lat:29.51,lng:34.92,color:"#db2777",route:["כניסה אך ורק מהמזח המסומן — אין לדרוך על השונית.","שחייה מעל המסלול המסומן בחבלים בעומק 6–12 מ'.","סיור לאורך קיר השונית עד 18 מ' במסלולים המותרים.","חזרה למזח באותו מסלול.","יציאה מהמזח ושטיפה במים מתוקים."]},
-{id:21,name:"הסט\"יל — אילת",area:"אילת — מול חוף קצא\"א / הדרומי",depth:30,depthLabel:"עד 30 מ'",tracks:[2,3],entry:"חוף / סירה",season:"כל השנה",hl:"ספינת טילים של חיל הים שהוטבעה ב-1994 — הטבועה המפורסמת של אילת, מכוסה אלמוגים רכים.",lat:29.515,lng:34.925,color:"#9d174d",route:["כניסה מהחוף וירידה לאורך המדרון החולי ל-20 מ'.","הגעה לגשר הסט\"יל וסיור סיפון.","ירידה לקרקעית ב-30 מ' והקפה חיצונית מלאה.","עלייה לאורך הגוף ועצירת בטיחות מעל הסיפון.","חזרה לחוף בעומק 5–8 מ' מעל המדרון."]},
-{id:22,name:"שולחנות נפטון / הנסיכה",area:"אילת — חוף הנסיכה",depth:30,depthLabel:"רדוד עד 30 מ'+",tracks:[1,2,3,4],entry:"חוף",season:"כל השנה; החלק העמוק למנוסים בלבד",hl:"פלטות אלמוגים ענקיות דמויות שולחנות במים רדודים, וקיר שצונח לעומק — אתר אחד לכל הרמות.",lat:29.495,lng:34.91,color:"#be185d",route:["כניסה מחוף הנסיכה ושחייה מעל שולחנות האלמוגים ב-6–10 מ' (מסלול רדוד).","למנוסים: המשך לאורך הקיר היורד עד העומק המתוכנן (עד 30 מ' במסלול הרגיל).","סיור חזרה לאורך הקיר בעומק עולה.","סיום מעל השולחנות הרדודים — מושלם לעצירת בטיחות טבעית.","יציאה בחוף הנסיכה."]},
-{id:23,name:"הגנים היפניים — אילת",area:"אילת — החוף הדרומי",depth:20,depthLabel:"עד 20 מ'",tracks:[1,2,4],entry:"חוף",season:"כל השנה",hl:"גני אלמוגים מדורגים כמו טרסות יפניות — מהאתרים היפים בים סוף.",lat:29.505,lng:34.918,color:"#e11d48",route:["כניסה מהחוף וירידה לטרסה הראשונה ב-8 מ'.","ירידה מדורגת בין גני האלמוגים עד 20 מ'.","סיור לאורך הטרסות תוך שמירה על ציפה מושלמת מעל האלמוגים.","עלייה מדורגת חזרה בין הגנים.","יציאה בנקודת הכניסה."]},
+{id:20,name:"שמורת חוף האלמוגים — אילת",area:"אילת — החוף הדרומי",depth:30,depthLabel:"עד 30 מ'",tracks:[1,4],entry:"חוף — מהמזחים המסומנים",season:"כל השנה; כניסה בתשלום לרשות הטבע והגנים, מסלולים מסומנים בלבד",hl:"שונית האלמוגים הצפונית בעולם: גני אלמוגים, דגי שונית צבעוניים וראות פנטסטית.",lat:29.51,lng:34.92,color:"#db2777",route:["כניסה אך ורק מהמזחים המסומנים — אין לדרוך על השונית. נכנסים מול מועדון מנטה דרך הגבול הצפוני (חוף בן הרוש).","שחייה מזרחה לאורך הגבול הצפוני תוך העמקה הדרגתית עד 30 מ'.","פנייה דרומה לאורך מדרון השונית לכיוון סלע משה.","בחזרה הרדודה: סלע יהושוע בעומק 6 מ' וסלע משה בעומק 8 מ'.","יציאה מהמזח הצפוני ושטיפה במים מתוקים."]},
+{id:21,name:"הסט\"יל — אילת",area:"אילת — מול חוף קצא\"א / הדרומי",depth:24,depthLabel:"עד 24 מ'",tracks:[2,3],entry:"חוף",season:"כל השנה",hl:"ספינת טילים (אח\"י סופה) שהוטבעה כאתר צלילה — שוכבת באלכסון בעומק 24 מ' מול חוף הווילג', ומאחוריה מרבד האלמוגים של פרדייז.",lat:29.515,lng:34.925,color:"#9d174d",route:["כניסה בנקודה הצפונית ביותר של חוף הווילג' וירידה במדרון התלול.","עוברים מצפון לחבית בעומק 6 מ' ומצפון לגוש אלמוגים גדול בעומק 10 מ', וממשיכים מזרחה אל החרטום.","הסט\"יל שוכב באלכסון בעומק 24 מ' — סיור חיצוני לאורך הגוף עד הירכתיים.","אחרי החלק העמוק מגיעים לגשר ולתורן.","חזרה מערבה לאורך הצד השמאלי של הספינה, עלייה במדרון ועצירת בטיחות. פרדייז נמצא צפון-מזרחית מכאן."]},
+{id:22,name:"שולחנות נפטון / הנסיכה",area:"אילת — חוף הנסיכה",depth:25,depthLabel:"עד 25 מ'",tracks:[1,2,3,4],entry:"חוף",season:"כל השנה; החלק העמוק למנוסים בלבד",hl:"פלטות אלמוגים ענקיות דמויות שולחנות במים רדודים, וקיר שצונח לעומק — אתר אחד לכל הרמות.",lat:29.495,lng:34.91,color:"#be185d",route:["כניסה מחוף הנסיכה במסלול המצופים, ליד שני המזחים שבצפון-מזרח האתר.","מעמיקים עם המדרון החולי עד 25 מ'.","אלמוגי מניפה בעומק 16–20 מ' ומקבץ אלמוגים מעגלי בעומק 25 מ' — שולחנות נפטון.","בחזרה: גושי סלע בעומק 12–15 מ'; המסלול הרדוד (6–10 מ') מתאים גם לכוכב אחד.","יציאה במזח. זהירות: האתר קרוב לגבול מצרים — אין להתקרב לגבול."]},
+{id:23,name:"הגנים היפניים — אילת",area:"אילת — החוף הדרומי",depth:30,depthLabel:"12–30 מ'",tracks:[1,2,4],entry:"סירה בלבד — בתיאום עם מועדון",season:"כל השנה; הגעה בסירה בלבד ובתיאום, כחלק מהשמורה הימית",hl:"גני אלמוגים מדורגים כמו טרסות יפניות — מהאתרים היפים בים סוף. מסלול רדוד עד 15 מ' ומסלול עמוק עד 30 מ'.",lat:29.505,lng:34.918,color:"#e11d48",route:["הגעה בסירה ועגינה במצוף האתר; ירידה לטרסה הראשונה ב-8–12 מ'.","ירידה מדורגת בין גני האלמוגים — במסלול העמוק עד 30 מ'.","סיור לאורך הטרסות תוך שמירה על ציפה מושלמת מעל האלמוגים.","עלייה מדורגת חזרה בין הגנים.","עצירת בטיחות ועלייה לסירה."]},
 {id:24,name:"דולפין ריף — אילת",area:"אילת — דולפין ריף",depth:14,depthLabel:"עד 14 מ'",tracks:[1,4],entry:"חוף — דרך האתר",season:"כל השנה; בתיאום עם מרכז הצלילה של האתר",hl:"צלילה מודרכת במתחם הדולפינים — מפגש קרוב עם דולפינים בסביבתם, לצד ריף עשיר.",lat:29.525,lng:34.935,color:"#f59e0b",route:["כניסה מודרכת בלבד עם מדריך האתר מהמזח.","ירידה ל-8–14 מ' וסיור במתחם הפתוח.","הדולפינים ניגשים מיוזמתם — אין לרדוף ואין לגעת.","סיור ריף קצר במתחם.","יציאה מודרכת במזח."]},
-{id:25,name:"אתר האוניברסיטה — אילת",area:"אילת — מול המכון הבין-אוניברסיטאי",depth:25,depthLabel:"עד 25 מ'",tracks:[2,4],entry:"חוף",season:"כל השנה",hl:"שונית עמוקה יחסית ועשירה מול המכון למדעי הים — אהוב על צוללים חוזרים ועל חופשיים מנוסים בקטע הרדוד.",lat:29.50,lng:34.915,color:"#7c3aed",route:["כניסה מהחוף מול המכון וירידה לאורך המדרון.","סיור בשונית בעומק 15–25 מ'.","חיפוש צבי ים וחתולי ים על החול.","עלייה הדרגתית לאורך המדרון.","יציאה בנקודת הכניסה."]}
+{id:25,name:"אתר האוניברסיטה — אילת",area:"אילת — מול המכון הבין-אוניברסיטאי",depth:18,depthLabel:"עד 18 מ'",tracks:[1,2,4],entry:"חוף",season:"כל השנה",hl:"מדרון מול המכון הבין-אוניברסיטאי למדעי הים, עם ציוד המחקר התת-ימי: חבלים, כלובי רשת וכבלים בין האלמוגים.",lat:29.50,lng:34.915,color:"#7c3aed",route:["כניסה דרומית לחוף המגדלור במסלול המצופים, דרומית למצפה התת-ימי.","שוחים צפונה במקביל לחוף בעומק כ-8 מ': חבלים עם צמיגים צפים וכלובי רשת של המעבדה הימית.","ממשיכים צפונה בין כבלים, רשתות ושרידי ציוד מחקר בעומק 8–15 מ' (עומק מרבי באתר 18 מ').","חזרה דרומה בעומק רדוד יותר לאורך אותו קו.","יציאה בנקודת הכניסה."]},
+{id:26,name:"היתוש — אילת",area:"אילת — מול חוף ישרוטל ים סוף",depth:30,depthLabel:"עד 30 מ'",tracks:[2,3],entry:"חוף",season:"כל השנה",hl:"סירת נץ טבועה על קרקע חולית, החרטום פונה מזרחה — מהטבועות האהובות באילת, מוקפת גני אלמוגים וסמוכה לגן הצלופחים.",lat:29.5035,lng:34.9125,color:"#9d174d",route:["כניסה בנקודה הצפונית בתוך ריבוע המצופים המסומן בחוף ישרוטל ים סוף, וירידה בפינה הצפון-מזרחית ל-4 מ'.","מעמיקים לאורך המדרון: שולחן אלמוגים בעומק 10 מ', ובהמשך אלמוג צהוב גדול בעומק 20 מ' — היתוש שוכב מולו.","סיור סביב הטבועה על הקרקע החולית בעומק 28–30 מ', החרטום פונה מזרחה.","עולים דרך הירכתיים במעלה המדרון ופונים דרומה אל גן הצלופחים שבדרום-מערב.","עצירת בטיחות ויציאה בגבול הצפוני של השמורה."]},
+{id:27,name:"פרדייז — אילת",area:"אילת — מאחורי הסט\"יל, חוף הווילג'",depth:30,depthLabel:"24–30 מ'",tracks:[2,3],entry:"חוף",season:"כל השנה; ניווט מצפן מדויק נדרש",hl:"מישור תת-ימי עצום של מרבד אלמוגים צבעוני מאחורי הסט\"יל — האלמוגים נמשכים עד קצה הראות ומתעשרים ככל שמצפינים. לצוללים מנוסים.",lat:29.509,lng:34.918,color:"#be185d",route:["כניסה בנקודה הצפונית של חוף הווילג' והעמקה לאורך המדרון אל הסט\"יל.","יוצאים מחרטום הסט\"יל לכיוון צפון-מזרח; אחרי כ-10 מ' של עשב ים מתחיל מרבד האלמוגים.","סיור במסלול מעגלי מעל המרבד בעומק 24–30 מ' — גוש גדול עם אלמוג מניפה צהוב מסמן את תחילת האתר.","חזרה אל הסט\"יל וסיור קצר לאורך גוף הספינה.","עלייה במעלה המדרון מערבית לצד השמאלי של הסט\"יל ועצירת בטיחות."]},
+{id:28,name:"ורוניקה — אילת",area:"אילת — החוף הדרומי, לפני מלון הנסיכה",depth:7,depthLabel:"עד 7 מ'",tracks:[1,4],entry:"חוף",season:"כל השנה; מתאים גם לשנירקול",hl:"צלילה רדודה ורגועה לאורך קיר אלמוגים עם גושי סלע, עד סלע ורוניקה — גוש אלמוגים גדול בעומק 4–5 מ'. גבול טאבה מסומן בדרום-מערב.",lat:29.489,lng:34.906,color:"#e11d48",route:["כניסה במסלול המצופים של אתר המערות; אלמוג חסה צהוב מסמן את נקודת הכניסה.","פונים דרומה בעומק 2–3 מ' לאורך קיר האלמוגים וגושי הסלע.","מעמיקים ל-4–5 מ' עד סלע ורוניקה — גוש האלמוגים הגדול של האתר.","ממשיכים עד מצופי הסימון או גשרי הנסיכה, לפי האוויר.","חזרה רדודה לאורך הקיר ויציאה במסלול המצופים."]},
+{id:29,name:"המערות — אילת",area:"אילת — החוף הדרומי, אחרי חוף המגדלור",depth:7,depthLabel:"עד 7 מ'",tracks:[1,4],entry:"חוף",season:"כל השנה; אתר פופולרי לצלילות היכרות",hl:"שרשרת של כ-12 גושי אלמוגים ובראשה גוש ענק שכמעט מגיע לפני המים, עם קשת אלמוגים מרשימה — אין לעבור דרך הקשת שנותרה.",lat:29.4935,lng:34.9085,color:"#db2777",route:["כניסה במסלול המצופים ליד שלט רשות הטבע והגנים, ליד אלמוג החסה.","פונים צפונה לאורך השונית בעומק 4–5 מ'.","עוברים בשרשרת גושי האלמוגים מדרום-מערב לצפון-מזרח עד גוש המערות הגדול וקשת האלמוגים — צופים מבחוץ בלבד, לא עוברים בקשת.","ממשיכים לגוש בעומק 6 מ' ומזרחה אל המדרון בעומק 7–8 מ'.","פונים דרומה לאורך המדרון, מערבה בחזרה, ויוצאים במצופי הסימון."]},
+{id:30,name:"שלוש האחיות — אילת",area:"אילת — דרומית לחוף המגדלור",depth:7,depthLabel:"עד 7 מ'",tracks:[1,4],entry:"חוף",season:"כל השנה",hl:"שלושה סלעי אלמוגים חיים גדולים במרחק 50–80 מ' זה מזה, על קרקעית בעומק כ-6 מ' וכ-20 מ' מהחוף — עולים כמעט עד פני המים.",lat:29.4975,lng:34.9105,color:"#f43f5e",route:["כניסה בכניסת המצופים השנייה דרומית לחוף המגדלור וירידה ל-2–3 מ'.","שוחים דרומה ועוברים בין שלושת סלעי האלמוגים — הדרומי שבהם הוא הגדול ביותר.","בעומק 6 מ' סלע מרהיב מלא דגי זכוכית.","ממשיכים דרום-מערבה לאורך קיר המערות.","יציאה במצופי הסימון ליד אלמוג החסה, באתר המערות."]},
+{id:31,name:"קצא\"א — אילת",area:"אילת — חוף קצא\"א, ליד דולפין ריף",depth:30,depthLabel:"עד 30 מ'",tracks:[2,3],entry:"חוף",season:"כל השנה; אין להיכנס למתחם דולפין ריף המסומן",hl:"עמודי המזח הענקיים של קצא\"א, בצורת L, מכוסים אלמוגים וחיים — ואחריהם בקע בסלע בעומק כ-22 מ'.",lat:29.529,lng:34.939,color:"#9d174d",route:["כניסה ליד החלק הצפוני של המזח, הסמוך לחוף.","מעמיקים לאורך קו העמודים המכוסים אלמוגים — המזח פונה מזרחה ואז דרומה — עד 30 מ'.","אחרי קו העמודים, בעומק כ-22 מ', נפתח בקע בסלע — סיור זהיר בפתחו.","חזרה לקו העמודים ועלייה הדרגתית לאורכו.","יציאה בנקודת הכניסה. המתחם המסומן באדום מדרום-מזרח הוא דולפין ריף — אין להיכנס אליו."]},
+{id:32,name:"סלע משה — אילת",area:"אילת — שמורת חוף האלמוגים",depth:8,depthLabel:"עד 8 מ'",tracks:[1,4],entry:"חוף",season:"כל השנה; בתוך שמורת חוף האלמוגים, כניסה מהמזחים המסומנים",hl:"מושבת האלמוגים הגדולה ביותר באילת — גוש עצום שעולה מהקרקעית כמעט עד פני המים, שופע אלמוגים ודגי שונית.",lat:29.5125,lng:34.9235,color:"#db2777",route:["כניסה בגדר הצפונית של השמורה ושחייה דרום-מזרחה תוך העמקה ל-5 מ'.","מגיעים לסלע יהושוע בעומק 6 מ'.","ממשיכים דרומה לסלע משה בעומק 8 מ', מול הגשר הדרומי — הקפה מלאה סביב המושבה.","סיור רדוד חזרה לאורך השונית בין גושי האלמוגים.","יציאה מגשר השמורה."]}
 ];
 var trackNames={1:"⭐ כוכב אחד",2:"⭐⭐ שני כוכבים",3:"🎖️ דייבמסטר ומדריך",4:"🤿 מכשירים + חופשית"};
 var activeId=1, filter="all";
 function filtered(){return filter==="all"?SITES:SITES.filter(function(s){return s.tracks.indexOf(+filter)>-1})}
-function mapPos(s){ if(s.id<=19){ var y=5+(s.id-1)*(66/18); var x=34+((s.id%3)*7); return {x:x, y:y}; } var eilatIdx=s.id-20; return {x:28+(eilatIdx%3)*13, y:84+Math.floor(eilatIdx/3)*7}; }
+function mapPos(s){ if(s.id<=19){ var y=5+(s.id-1)*(66/18); var x=34+((s.id%3)*7); return {x:x, y:y}; } var eilatIdx=s.id-20; return {x:20+(eilatIdx%4)*10.5, y:78+Math.floor(eilatIdx/4)*6}; }
 function renderMap(list){
  var cm=document.getElementById('coastMap'); cm.querySelectorAll('.mapDot,.mapLabel').forEach(function(e){e.remove()});
  list.forEach(function(s){var p=mapPos(s); var b=document.createElement('button'); b.className='mapDot'+(s.id===activeId?' active':''); b.style.left=p.x+'%'; b.style.top=p.y+'%'; b.textContent=s.id; b.title=s.name; b.setAttribute('aria-label',s.name); b.onclick=function(){openSite(s.id)}; cm.appendChild(b); var l=document.createElement('span'); l.className='mapLabel'; l.style.left=p.x+'%'; l.style.top=p.y+'%'; l.textContent=s.name; cm.appendChild(l); if(s.id===activeId){var boat=document.getElementById('mapBoat'); boat.style.left='calc('+p.x+'% - 38px)'; boat.style.top='calc('+p.y+'% - 18px)';}});
@@ -139,14 +148,91 @@ function render(){
  document.getElementById('trackLine').innerHTML=list.map(function(s){return '<button class="stop '+(s.id===activeId?'active':'')+'" onclick="openSite('+s.id+')"><span class="dot"></span><span><b>'+s.name+'</b><br><small style="color:var(--muted)">'+s.area+' • '+s.depthLabel+'</small></span></button>'}).join('');
  document.getElementById('cards').innerHTML=list.map(function(s){return '<button class="card" onclick="openSite('+s.id+')"><div class="cardTop" style="background:linear-gradient(135deg,'+s.color+',#062b4a)"><small>תחנה '+s.id+' • '+s.area+'</small><h3>'+s.name+'</h3></div><div class="cardBody"><div style="line-height:1.6">'+s.hl+'</div><div class="meta"><span class="pill">🌊 '+s.depthLabel+'</span><span class="pill">'+s.entry+'</span>'+s.tracks.map(function(t){return '<span class="pill">'+trackNames[t]+'</span>'}).join('')+'</div><div style="margin-top:10px;font-weight:900;color:var(--sea)">למפת הגעה + המסלול הימי ←</div></div></button>'}).join('');
 }
+var SEA={
+1:{feat:'grotto',label:'נקרות ומערות הגיר',marks:[3,5,7,9]},
+2:{feat:'reef',label:'הריף הסלעי',marks:[4,8,12]},
+3:{feat:'canyon',label:'הקניון התת-ימי',marks:[18,24,28],boat:true},
+4:{feat:'wreck',label:'ספינת הגרירה הטבועה',marks:[20,24,26],boat:true},
+5:{feat:'wreck',label:'טבועת ניצן',marks:[18,22,24],boat:true},
+6:{feat:'ruins',label:'שרידי הנמל העתיק',marks:[4,7,10]},
+7:{feat:'wreck',label:'אח"י כידון',marks:[20,25,28],boat:true},
+8:{feat:'wreck',label:'הצוללת שירה',marks:[25,30,33],boat:true},
+9:{feat:'reef',label:'ריפי חיפה ושקמונה',marks:[6,10,15]},
+10:{feat:'ruins',label:'הכפר הנאוליתי הטבוע',marks:[8,10,12],boat:true},
+11:{feat:'reef',label:'מפרצי דור ושרידי הנמל',marks:[4,7,10]},
+12:{feat:'ruins',label:'נמל הורדוס הטבוע',marks:[4,6,9]},
+13:{feat:'reef',label:'ריף מכמורת',marks:[6,9,12]},
+14:{feat:'reef',label:'אזור מפגש הכרישים',marks:[4,6,8]},
+15:{feat:'reef',label:'ריפי הרצליה',marks:[10,14,18]},
+16:{feat:'reef',label:'ריף גורדון',marks:[9,12,14]},
+17:{feat:'reef',label:'ריף הכורכר',marks:[10,13,16]},
+18:{feat:'reef',label:'ריפי אשדוד',marks:[14,17,20],boat:true},
+19:{feat:'reef',label:'ריפי אשקלון',marks:[12,15,18]},
+20:{feat:'coral',label:'סלע יהושוע וסלע משה',marks:[3,6,8,20,30]},
+21:{feat:'wreck',label:'הסט"יל',marks:[6,10,16,24]},
+22:{feat:'tables',label:'שולחנות נפטון',marks:[4,6,16,20,25]},
+23:{feat:'coral',label:'גני האלמוגים המדורגים',marks:[8,15,22,30],boat:true},
+24:{feat:'coral',label:'ריף מתחם הדולפינים',marks:[5,10,14]},
+25:{feat:'reef',label:'מדרון המעבדות הימיות',marks:[3,8,12,18]},
+26:{feat:'wreck',label:'היתוש',marks:[3,5,10,12,20,28,30]},
+27:{feat:'coral',label:'מרבד האלמוגים — פרדייז',marks:[24,27,30]},
+28:{feat:'coral',label:'סלע ורוניקה',marks:[2,3,5,7]},
+29:{feat:'cave',label:'קשת האלמוגים — המערות',marks:[3,5,7]},
+30:{feat:'pinnacles',label:'שלוש האחיות',marks:[2,3,6,7]},
+31:{feat:'jetty',label:'עמודי מזח קצא"א והבקע',marks:[5,12,16,22,30]},
+32:{feat:'coral',label:'סלע משה',marks:[3,5,6,8]}
+};
+function featSVG(kind,x,y,label){
+ var g='',i;
+ if(kind==='wreck'){
+  g='<g transform="translate('+x+','+y+') rotate(-16)"><path d="M-60,0 L-40,-14 L40,-14 L60,0 L40,14 L-40,14 Z" fill="rgba(6,43,74,.16)" stroke="#062b4a" stroke-width="3"/><line x1="-6" y1="-14" x2="-6" y2="-32" stroke="#062b4a" stroke-width="3"/><rect x="-30" y="-26" width="20" height="12" fill="none" stroke="#062b4a" stroke-width="2.5"/></g>';
+ } else if(kind==='canyon'){
+  g='<path d="M'+(x-78)+','+(y-36)+' q26,16 52,6 q26,-10 52,8" fill="none" stroke="#075985" stroke-width="8" stroke-linecap="round" opacity=".5"/><path d="M'+(x-78)+','+(y+36)+' q26,-16 52,-6 q26,10 52,-8" fill="none" stroke="#075985" stroke-width="8" stroke-linecap="round" opacity=".5"/>';
+ } else if(kind==='cave'||kind==='grotto'){
+  g='<path d="M'+(x-52)+','+(y+16)+' a26,26 0 0 1 52,0" fill="none" stroke="#0e7490" stroke-width="7"/><path d="M'+(x+6)+','+(y+18)+' a18,18 0 0 1 36,0" fill="none" stroke="#0e7490" stroke-width="6"/><circle cx="'+(x-64)+'" cy="'+(y+14)+'" r="9" fill="#67e8f9" opacity=".7"/><circle cx="'+(x+54)+'" cy="'+(y+16)+'" r="7" fill="#67e8f9" opacity=".7"/>';
+ } else if(kind==='tables'){
+  g='<ellipse cx="'+(x-34)+'" cy="'+y+'" rx="34" ry="11" fill="#f472b6" opacity=".75"/><ellipse cx="'+(x+30)+'" cy="'+(y+10)+'" rx="28" ry="9" fill="#fb923c" opacity=".75"/><ellipse cx="'+(x+2)+'" cy="'+(y-16)+'" rx="22" ry="8" fill="#facc15" opacity=".8"/>';
+ } else if(kind==='jetty'){
+  var dots='',px=[-70,-45,-20,5,28],k;
+  for(k=0;k<px.length;k++){dots+='<circle cx="'+(x+px[k])+'" cy="'+(y-32)+'" r="6" fill="#334155"/>';}
+  for(k=0;k<3;k++){dots+='<circle cx="'+(x+28)+'" cy="'+(y-8+k*20)+'" r="6" fill="#334155"/>';}
+  g='<line x1="'+(x-80)+'" y1="'+(y-32)+'" x2="'+(x+28)+'" y2="'+(y-32)+'" stroke="#94a3b8" stroke-width="9"/><line x1="'+(x+28)+'" y1="'+(y-32)+'" x2="'+(x+28)+'" y2="'+(y+34)+'" stroke="#94a3b8" stroke-width="9"/>'+dots;
+ } else if(kind==='pinnacles'){
+  g='<circle cx="'+(x-44)+'" cy="'+y+'" r="17" fill="#f472b6" opacity=".8"/><circle cx="'+x+'" cy="'+(y+8)+'" r="21" fill="#fb7185" opacity=".85"/><circle cx="'+(x+46)+'" cy="'+(y-4)+'" r="15" fill="#facc15" opacity=".85"/>';
+ } else if(kind==='ruins'){
+  g='<g fill="none" stroke="#57534e" stroke-width="3"><rect x="'+(x-52)+'" y="'+(y-14)+'" width="26" height="16"/><rect x="'+(x-8)+'" y="'+(y+2)+'" width="20" height="13"/><rect x="'+(x+26)+'" y="'+(y-18)+'" width="24" height="15"/><rect x="'+(x+8)+'" y="'+(y-30)+'" width="14" height="10"/></g>';
+ } else {
+  var cols= kind==='coral'? ['#f472b6','#fb923c','#facc15','#4ade80','#f472b6'] : ['#94a3b8','#7dd3fc','#94a3b8','#64748b','#7dd3fc'];
+  var offs=[[-40,-6,20],[-8,10,26],[28,-10,18],[52,12,14],[-58,14,13]];
+  for(i=0;i<offs.length;i++){ g+='<ellipse cx="'+(x+offs[i][0])+'" cy="'+(y+offs[i][1])+'" rx="'+offs[i][2]+'" ry="'+Math.round(offs[i][2]*0.62)+'" fill="'+cols[i]+'" opacity=".8"/>'; }
+ }
+ g+='<text x="'+x+'" y="'+(y+58)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#062b4a" style="paint-order:stroke;stroke:#eaf6ff;stroke-width:4">'+label+'</text>';
+ return g;
+}
+function seaMap(s){
+ var sea=SEA[s.id]||{feat:'reef',label:'ריף',marks:[Math.max(3,Math.round(s.depth/2)),s.depth]};
+ var marks=sea.marks, n=marks.length, pts=[], i;
+ for(i=0;i<n;i++){ var t=n===1?0:i/(n-1); pts.push({x:Math.round(96+t*420), y:Math.round(104+t*128+Math.sin(i*1.9+s.id*0.7)*13), d:marks[i]}); }
+ var line=pts.map(function(p){return p.x+','+p.y}).join(' ');
+ var ret=pts.slice().reverse().map(function(p){return p.x+','+(p.y-30)}).join(' ');
+ var last=pts[n-1], first=pts[0];
+ var deco=''; for(i=0;i<9;i++){ var dx=(s.id*67+i*83)%600+20, dy=140+((s.id*41+i*57)%190); deco+='<circle cx="'+dx+'" cy="'+dy+'" r="'+(3+(i%3)*2)+'" fill="#bae6fd" opacity=".35"/>'; }
+ var top='';
+ if(sea.boat){ top='<text x="'+first.x+'" y="44" font-size="30" text-anchor="middle">⛵</text><line x1="'+first.x+'" y1="54" x2="'+first.x+'" y2="'+(first.y-8)+'" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="4 4"/><text x="'+(first.x+12)+'" y="68" font-size="14" font-weight="700" fill="#ffffff">ירידה מהסירה על חבל האתר</text>'; }
+ else { top='<path d="M0,0 L640,0 L640,30 C520,52 380,40 250,56 C150,68 70,62 0,50 Z" fill="#f4d47c"/><text x="622" y="24" text-anchor="end" font-size="15" font-weight="800" fill="#92600a">🏖️ החוף — כאן נכנסים למים</text><path d="M'+first.x+','+(first.y-48)+' L'+first.x+','+(first.y-16)+'" stroke="#16a34a" stroke-width="4"/><path d="M'+(first.x-7)+','+(first.y-24)+' L'+first.x+','+(first.y-12)+' L'+(first.x+7)+','+(first.y-24)+'" fill="none" stroke="#16a34a" stroke-width="4"/>'; }
+ var wp=''; pts.forEach(function(p){ wp+='<circle cx="'+p.x+'" cy="'+p.y+'" r="5.5" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/><text x="'+p.x+'" y="'+(p.y-12)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#062b4a" style="paint-order:stroke;stroke:#eaf6ff;stroke-width:4">'+p.d+' מ\'</text>'; });
+ var credit= s.id>=20 ? '<div style="font-size:12px;color:var(--muted);margin-top:6px">מקור נתוני אתרי אילת: מרכז הצלילה מנטה ישרוטל • המפה סכמטית ומקורית, לצורכי תכנון בלבד</div>' : '<div style="font-size:12px;color:var(--muted);margin-top:6px">מפה סכמטית מקורית לצורכי תכנון — אינה מפת ניווט מדויקת; ודאו תנאים ומסלול עם מועדון מקומי</div>';
+ return '<svg class="seaMap" viewBox="0 0 640 360" role="img" aria-label="מפת מסלול סכמטית של האתר מתחת למים"><defs><linearGradient id="sg'+s.id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#075985"/></linearGradient></defs><rect width="640" height="360" fill="url(#sg'+s.id+')"/>'+deco+top+'<polyline points="'+ret+'" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-dasharray="3 7" opacity=".8"/><polyline points="'+line+'" fill="none" stroke="#082f49" stroke-width="3.5" stroke-dasharray="0.5 8" stroke-linecap="round"/>'+featSVG(sea.feat, Math.min(last.x+16,540), Math.min(last.y+8,268), sea.label)+wp+'<text x="14" y="348" font-size="13" font-weight="700" fill="#e0f2fe">• • • מסלול הלוך &nbsp;&nbsp; - - - מסלול חזרה רדוד יותר</text></svg>'+credit;
+}
 function openSite(id){
  activeId=id; var s=SITES.find(function(x){return x.id===id});
  var bbox=(s.lng-0.012)+","+(s.lat-0.008)+","+(s.lng+0.012)+","+(s.lat+0.008);
  var osm="https://www.openstreetmap.org/export/embed.html?bbox="+bbox+"&layer=mapnik&marker="+s.lat+","+s.lng;
  var gmaps="https://www.google.com/maps/search/?api=1&query="+s.lat+","+s.lng;
  var steps=s.route.map(function(r){return '<li>'+r+'</li>'}).join('');
- document.getElementById('sheet').innerHTML='<div class="sheetHead" style="background:linear-gradient(135deg,'+s.color+',#062b4a)"><button class="closeBtn" onclick="closeModal()">✕ סגירה</button><small>תחנה '+s.id+' מתוך 25 • '+s.area+'</small><h2 style="margin:6px 0;font-size:32px">'+s.name+'</h2><div>'+s.hl+'</div></div><div class="sheetBody">'
+ document.getElementById('sheet').innerHTML='<div class="sheetHead" style="background:linear-gradient(135deg,'+s.color+',#062b4a)"><button class="closeBtn" onclick="closeModal()">✕ סגירה</button><small>תחנה '+s.id+' מתוך '+SITES.length+' • '+s.area+'</small><h2 style="margin:6px 0;font-size:32px">'+s.name+'</h2><div>'+s.hl+'</div></div><div class="sheetBody">'
  +'<div class="grid"><div class="kv"><b>עומק מרבי</b><span>'+s.depthLabel+'</span></div><div class="kv"><b>סוג כניסה</b><span style="font-size:14px">'+s.entry+'</span></div><div class="kv"><b>מסלולים מתאימים</b><span style="font-size:13px">'+s.tracks.map(function(t){return trackNames[t]}).join(' • ')+'</span></div><div class="kv"><b>עונתיות / הערות</b><span style="font-size:13px">'+s.season+'</span></div></div>'
+ +'<h3>🗺️ מפת המסלול בים — מבט מלמעלה על האתר</h3>'+seaMap(s)
  +'<h3>📍 מפת הגעה — איפה חונים ונכנסים למים</h3><iframe class="map" loading="lazy" src="'+osm+'" title="מפת הגעה"></iframe><p><a class="btn" target="_blank" rel="noopener" href="'+gmaps+'">🧭 פתיחה ב-Google Maps לניווט</a></p>'
  +'<h3>🧭 המסלול הימי — מהירידה למים ועד היציאה</h3><div class="depthBar"></div><small style="color:var(--muted)">פרופיל עומק סכמטי: רדוד ← עמוק ('+s.depthLabel+') ← עלייה הדרגתית ועצירת בטיחות ב-5 מ\'</small><ol class="steps">'+steps+'</ol>'
  +'<div class="safetyBox" style="margin-top:14px">לפני הצלילה: בדקו תחזית ים וזרמים, ודאו תיאומים והיתרים, וצללו עם מועדון מקומי שמכיר את האתר. המסלול כאן הוא תיאור תכנוני כללי — לא הוראת ניווט מחייבת.</div>'
