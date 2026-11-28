@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>שביל הים בצלילה — אתר אינטראקטיבי</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#062b4a;--mid:#0a4a7a;--sea:#0e6ea8;--foam:#e6f6ff;--sand:#ffdf8a;--accent:#ff6b35;--accent2:#00c2a8;--card:#ffffff;--text:#0b2239;--muted:#5a6d80;--line:#dbeaf3}
+@media(prefers-color-scheme:dark){:root{--card:#0f2e4a;--text:#eaf6ff;--muted:#a9c2d6;--line:#1e4566;--foam:#0a2a44}}
+*{box-sizing:border-box} body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:linear-gradient(180deg,#041e36 0%,#0a4a7a 340px,#eaf6fd 341px,#eaf6fd 100%);color:var(--text)} @media(prefers-color-scheme:dark){body{background:linear-gradient(180deg,#020f1e 0%,#062b4a 340px,#071e33 341px,#071e33 100%)}}
+button,[role=button]{min-height:44px}
+.hero{color:#fff;padding:28px 18px 10px;max-width:1200px;margin:0 auto}
+.hero h1{font-family:'Varela Round',sans-serif;font-size:clamp(32px,6vw,58px);line-height:1;margin:0}
+.hero p{max-width:720px;font-size:18px;line-height:1.6;opacity:.92}
+.badge{display:inline-flex;background:#fff;color:#062b4a;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.controls{max-width:1200px;margin:0 auto 14px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#062b4a;border-radius:0 0 20px 20px}
+.coastWrap{max-width:1200px;margin:0 auto 18px;padding:0 18px}
+.coastPanel{background:linear-gradient(180deg,#0a4a7a,#062b4a);border-radius:24px;padding:18px;color:#fff;overflow:hidden}
+.coastPanel h2{margin:0 0 6px}
+.coastMap{position:relative;height:560px;background:linear-gradient(90deg,#0e6ea8 0 55%,#f4d47c 55.2% 100%);border-radius:18px;overflow:hidden}
+.coastSvg{position:absolute;inset:0;width:100%;height:100%}
+.mapDot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:#062b4a;border:3px solid #ff6b35;font-weight:900;cursor:pointer;display:grid;place-items:center;font-size:12px;z-index:3;font-family:inherit;padding:0}
+.mapDot.active{background:#ff6b35;color:#fff;transform:scale(1.25)}
+.mapBoat{position:absolute;font-size:34px;z-index:4;transition:all .8s ease;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));pointer-events:none}
+.mapLabel{position:absolute;font-size:11px;font-weight:800;background:rgba(255,255,255,.92);color:#062b4a;padding:2px 6px;border-radius:99px;transform:translate(14px,-8px);white-space:nowrap;z-index:2;pointer-events:none}
+@media(max-width:640px){.mapLabel{display:none}.mapLabel.showActive{display:block}}
+.chip{border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit}
+.chip.active{background:var(--sand);color:#062b4a;border-color:var(--sand)}
+.sailBtn{background:var(--accent);color:#fff;border:none;padding:12px 20px;border-radius:999px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.layout{max-width:1200px;margin:0 auto;padding:6px 18px 40px;display:grid;grid-template-columns:320px 1fr;gap:22px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.journey{background:var(--card);border-radius:24px;padding:18px;position:sticky;top:14px;max-height:86vh;overflow:auto;border:1px solid var(--line)}
+@media(max-width:820px){.journey{position:relative;max-height:none}}
+.journey h2{margin:0 0 4px}
+.trackLine{position:relative;margin-top:14px;padding-right:28px}
+.trackLine:before{content:"";position:absolute;right:11px;top:8px;bottom:8px;width:4px;border-radius:99px;background:repeating-linear-gradient(#7ec8e8 0 8px,transparent 8px 14px)}
+.stop{display:flex;gap:10px;align-items:center;width:100%;text-align:right;background:transparent;border:none;cursor:pointer;padding:8px 4px;font-family:inherit;color:var(--text);border-radius:12px}
+.stop:hover{background:#eef7fd}
+.dot{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:#fff;border:4px solid var(--sea);position:relative;z-index:1;margin-right:-28px;margin-left:6px}
+.stop.active .dot{background:var(--accent);border-color:var(--accent)}
+.boat{font-size:26px;transition:all .6s ease;display:inline-block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:pointer;text-align:right;font-family:inherit;padding:0}
+.cardTop{height:110px;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.cardBody{padding:14px}
+.card h3{margin:0;font-size:20px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{background:#eef6fb;color:#0a4a7a;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}
+@media(prefers-color-scheme:dark){.pill{background:#123a5c;color:#cfeeff}}
+.safety{max-width:1200px;margin:0 auto 24px;padding:0 18px}
+.safetyBox{background:#fff3cd;border:1px solid #ffe08a;color:#5c4300;border-radius:16px;padding:14px 16px;line-height:1.6}
+@media(prefers-color-scheme:dark){.safetyBox{background:#3a2f0a;color:#ffe9a8;border-color:#6b5a12}}
+.modal{position:fixed;inset:0;background:rgba(2,20,36,.72);display:none;z-index:50;padding:12px;overflow:auto}
+.modal.open{display:block}
+.sheet{background:var(--card);max-width:860px;margin:20px auto;border-radius:24px;overflow:hidden}
+.sheetHead{padding:22px;color:#fff}
+.sheetBody{padding:20px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.kv{background:#f2f8fc;border-radius:14px;padding:10px} @media(prefers-color-scheme:dark){.kv{background:#12314e}}
+.kv b{display:block;font-size:12px;color:var(--muted)} .kv span{font-weight:800;font-size:16px}
+iframe.map{width:100%;height:280px;border:0;border-radius:16px;background:#dbeaf3}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding:10px 44px 10px 10px;background:#f7fbfe;border-radius:12px;margin-bottom:8px;border:1px solid var(--line)} @media(prefers-color-scheme:dark){.steps li{background:#0d2c47}}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:900}
+.closeBtn{float:left;background:#fff;color:#062b4a;border:none;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;font-family:inherit}
+a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--sea);color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:800}
+.depthBar{height:14px;background:linear-gradient(90deg,#7dd3fc,#0369a1,#082f49);border-radius:99px;position:relative;margin:10px 0 4px}
+</style>
+</head>
+<body>
+<header class="hero">
+<span class="badge">⚓ מראש הנקרה ועד אילת • 25 אתרים</span>
+<h1>שביל הים בצלילה <span class="boat" id="boatIcon">⛵</span></h1>
+<p>הסירה יוצאת מהנקרות של ראש הנקרה ומפליגה דרומה לאורך חופי הים התיכון — ועוצרת בכל אתר צלילה. לחצו על תחנה במסע או על כרטיס אתר כדי לראות מפת הגעה ואת המסלול הימי מתחת למים, מרגע הירידה למים ועד היציאה.</p>
+</header>
+
+<div class="controls" role="group" aria-label="סינון לפי מסלול">
+<button class="chip active" data-filter="all">כל האתרים</button>
+<button class="chip" data-filter="1">⭐ מסלול 1 — כוכב אחד</button>
+<button class="chip" data-filter="2">⭐⭐ מסלול 2 — שני כוכבים</button>
+<button class="chip" data-filter="3">🎖️ מסלול 3 — דייבמסטר ומדריך</button>
+<button class="chip" data-filter="4">🤿+🫧 מסלול 4 — מכשירים + חופשית</button>
+<button class="sailBtn" id="nextBtn">⛵ הפלג לאתר הבא</button>
+</div>
+
+<section class="coastWrap"><div class="coastPanel"><h2>🗺️ מפת החוף — מסע הסירה מהנקרות לאילת</h2><p style="margin:0;opacity:.92;line-height:1.6">מפה מסוגננת של חוף ישראל: הים משמאל, החוף מימין. הסירה ⛵ שטה מתחנה לתחנה — לחצו על מספר תחנה במפה כדי לפתוח את האתר, או על ״הפלג לאתר הבא״.</p><div class="coastMap" id="coastMap"><svg class="coastSvg" viewBox="0 0 100 560" preserveAspectRatio="none" aria-hidden="true"><path d="M55 0 C48 70,60 130,52 200 C46 260,58 320,50 390 C44 440,52 500,48 560 L100 560 L100 0 Z" fill="#ffe9a8" opacity="0.95"/><path d="M55 0 C48 70,60 130,52 200 C46 260,58 320,50 390 C44 440,52 500,48 560" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8"/></svg><div class="mapBoat" id="mapBoat">⛵</div></div><small style="opacity:.85">המיקומים במפה סכמטיים לפי סדר גאוגרפי מצפון לדרום • אילת (תחנות 20–25) מקובצת בתחתית המפה בים סוף • לניווט מדויק השתמשו במפת ההגעה שבכל אתר</small></div></section>
+
+<div class="safety"><div class="safetyBox"><strong>⚠️ הערת בטיחות חשובה:</strong> זהו מדריך תכנון בלבד ואינו תחליף למדריך מוסמך. עומקים, זרמים, ראות, הגבלות כניסה ותיאומים (למשל מול חיל הים או רשות הטבע והגנים) משתנים — יש לוודא תנאים, ציוד והיתרים מול מועדון הצלילה המקומי לפני כל צלילה. אין לצלול לבד ואין לחרוג ממגבלות ההסמכה שלכם.</div></div>
+
+<main class="layout">
+<aside class="journey"><h2>🗺️ מסע הסירה</h2><p style="color:var(--muted);margin:0;line-height:1.5">מצפון לדרום — הים התיכון, ואז הקפיצה לאילת וים סוף.</p><div class="trackLine" id="trackLine"></div></aside>
+<section><div class="cards" id="cards"></div><p id="count" style="color:var(--muted);padding:10px 2px"></p></section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+var SITES=[
+{id:1,name:"נקרות ראש הנקרה",area:"גליל מערבי — ראש הנקרה",depth:9,depthLabel:"עד 9 מ'",tracks:[1,4],entry:"סירה / חוף בתיאום",season:"דורש תיאום מראש מול חיל הים; ים שקט בלבד",hl:"מערות ונקרות גיר מרהיבות, קרני אור, סרטנים ולובסטרים. האתר הצפוני ביותר בישראל.",lat:33.094,lng:35.105,color:"#0e6ea8",route:["יורדים מהסירה / מנקודת הכניסה המסומנת מול הנקרות ושוחים על פני המים לכיוון פתח הנקרה הגדולה.","יורדים ל-5–7 מ' ונכנסים בזהירות לנקרות — שומרים על ציפה ניטרלית כדי לא לפגוע בקירות.","עוברים בין המעברים, עוצרים בתאי האור ומחפשים לובסטרים בסדקים.","יוצאים מהפתח הדרומי, עולים בהדרגה לאורך קיר הסלע.","עצירת בטיחות ב-5 מ' וחזרה לסירה."]},
+{id:2,name:"ריף אכזיב",area:"שמורת אכזיב",depth:12,depthLabel:"עד 12 מ'",tracks:[1,4],entry:"חוף",season:"מוגן יחסית; בקיץ ראות מצוינת",hl:"ריף סלעי עשיר, להקות דגים, תמנונים וצבי ים בעונה. מושלם לצלילות ראשונות.",lat:33.048,lng:35.101,color:"#0891b2",route:["כניסה מהחוף החולי בשמורה, שחייה קצרה על פני המים לכיוון הריף המסומן.","ירידה ל-6 מ' לאורך מדרון סלעי מתון.","סיור לאורך הריף מדרום לצפון בעומק 8–12 מ', בין בולדרים ושוניות.","חזרה באותו קו בעומק רדוד יותר, תוך חיפוש צבים ותמנונים.","יציאה רגלית מהחוף בנקודת הכניסה."]},
+{id:3,name:"קניון אכזיב",area:"אכזיב — מול השמורה",depth:28,depthLabel:"עד 28 מ'",tracks:[2,3],entry:"סירה",season:"ראות טובה בקיץ ובסתיו",hl:"קניון תת-ימי דרמטי עם קירות מכוסי ספוגים, לוקוסים גדולים ומורנות.",lat:33.052,lng:35.088,color:"#0369a1",route:["ירידה מהסירה על חבל העוגן לקרקעית ב-18 מ'.","שחייה מערבה לפי מצפן ~270° עד שפת הקניון.","ירידה לאורך קיר הקניון עד 26–28 מ' וסיור לאורך התחתית.","עלייה הדרגתית לאורך הקיר הנגדי וחזרה מזרחה בעומק 15 מ'.","עצירת בטיחות וחזרה לחבל העוגן."]},
+{id:4,name:"ספינת הגרירה הטבועה — אכזיב",area:"מול אכזיב",depth:26,depthLabel:"עד 26 מ'",tracks:[2,3],entry:"סירה",season:"כל השנה בים שקט",hl:"גררת טבועה שהפכה לריף מלאכותי — גשר, תורן ולהקות דגים סביב הגוף.",lat:33.045,lng:35.095,color:"#075985",route:["ירידה על חבל מצוף האתר ישירות אל גשר הספינה ב-20 מ'.","סיור חיצוני סביב הגוף עם כיוון השעון, בלי חדירה לחללים סגורים.","ירידה לחרטום ובדיקת המדחף ב-26 מ'.","עלייה לאורך התורן תוך סיור בלהקות הדגים.","עצירת בטיחות ב-5 מ' ליד החבל."]},
+{id:5,name:"טבועת ניצן — נהריה",area:"מול חוף נהריה",depth:24,depthLabel:"עד 24 מ'",tracks:[2,3],entry:"סירה",season:"קיץ וסתיו מומלצים",hl:"ספינת חיל הים לשעבר 'ניצן' שהוטבעה כאתר צלילה — מבנה גדול ומרשים.",lat:33.012,lng:35.082,color:"#0c4a6e",route:["ירידה ממצוף האתר אל הסיפון העליון ב-18 מ'.","סיור לאורך הסיפון מהחרטום לירכתיים.","הקפה חיצונית מלאה בעומק 22–24 מ'.","חזרה לסיפון ועלייה מבוקרת לאורך החבל.","עצירת בטיחות ועלייה לסירה."]},
+{id:6,name:"עתיקות תת-ימיות — עכו",area:"עכו העתיקה",depth:10,depthLabel:"עד 10 מ'",tracks:[1,4],entry:"חוף / סירה",season:"בתיאום; ים שקט בלבד ליד החומות",hl:"שרידי נמל עתיק, עוגנים, תותחים וחרסים מתחת לחומות עכו העתיקה.",lat:32.92,lng:35.065,color:"#0284c7",route:["כניסה ליד חומת הים הדרומית ושחייה קצרה החוצה.","ירידה ל-6–8 מ' וסיור בין אבני הנמל והעוגנים.","המשך לאורך קו החומה תוך שמירת מרחק מהסלעים.","חזרה בעומק רדוד לאורך אותו קו.","יציאה בנקודת הכניסה."]},
+{id:7,name:"אח\"י כידון",area:"מול עתלית / חיפה",depth:28,depthLabel:"עד 28 מ'",tracks:[2,3],entry:"סירה",season:"ים שקט; זרמים אפשריים",hl:"ספינת טילים שהוטבעה כריף מלאכותי — מהטבועות הגדולות בים התיכון הישראלי.",lat:32.72,lng:34.94,color:"#164e63",route:["ירידה על חבל המצוף לגשר ב-20 מ'.","סיור סיפון מלא וצפייה במבנה הטילים (מבחוץ בלבד).","הקפה בקרקעית ב-28 מ' ובדיקת המדחפים.","עלייה לאורך גוף הספינה.","עצירת בטיחות ארוכה ועלייה לסירה."]},
+{id:8,name:"הצוללת שירה (Scire) — מפרץ חיפה",area:"מפרץ חיפה",depth:33,depthLabel:"עד 33 מ'",tracks:[3],entry:"סירה",season:"למנוסים בלבד; תנאי ים וראות משתנים",hl:"צוללת איטלקית ממלחמת העולם השנייה — אתר היסטורי מרגש, לצוללים מנוסים בלבד. אתר זיכרון — אין לגעת בשרידים.",lat:32.85,lng:34.97,color:"#082f49",route:["ירידה מהירה ומבוקרת על חבל האתר ל-30 מ'.","גישה לחרטום וסיור חיצוני לאורך הגוף ב-33 מ' — זמן תחתית קצר ומתוכנן.","אין חדירה לגוף הצוללת בשום מקרה.","עלייה מבוקרת עם עצירות לפי מחשב הצלילה.","עצירת בטיחות ועלייה לסירה — ניהול אוויר קפדני לאורך כל הצלילה."]},
+{id:9,name:"ריפי חיפה",area:"חופי חיפה — בת גלים / שקמונה",depth:15,depthLabel:"עד 15 מ'",tracks:[1,4],entry:"חוף",season:"כל השנה; אחרי סערות הראות יורדת",hl:"ריפים סלעיים נגישים מהחוף, שקמונה הארכיאולוגית, מגוון דגי ריף.",lat:32.81,lng:34.95,color:"#0891b2",route:["כניסה מחוף בת גלים / שקמונה ושחייה מעל הריף הרדוד.","ירידה ל-8 מ' וסיור בין סלעי הריף.","העמקה הדרגתית עד 15 מ' בקצה הריף החיצוני.","חזרה מזרחה בעומק 6–8 מ'.","יציאה מהחוף בנקודת הכניסה."]},
+{id:10,name:"עתלית־ים — הכפר הטבוע",area:"מול עתלית",depth:12,depthLabel:"עד 12 מ'",tracks:[3],entry:"סירה — מוגבל",season:"אתר מחקר מוגן — כניסה בהיתר ובתיאום מיוחד בלבד",hl:"כפר נאוליתי טבוע בן כ-9,000 שנה: באר, מבנים וקברים. מהאתרים הארכיאולוגיים התת-ימיים החשובים בעולם.",lat:32.71,lng:34.93,color:"#155e75",route:["הגעה בסירה מורשית בלבד וירידה בנקודה המאושרת.","סיור מודרך בלבד מעל שרידי המבנים ב-8–12 מ' — אין לגעת בממצאים.","מעבר מעל הבאר העתיקה ושרידי הרחוב הראשי.","חזרה לנקודת הירידה באותו מסלול.","עלייה מבוקרת לסירה."]},
+{id:11,name:"דור / תנינים",area:"חוף דור",depth:10,depthLabel:"עד 10 מ'",tracks:[1,4],entry:"חוף",season:"מפרצים מוגנים — מתאים גם לימים פחות שקטים",hl:"מפרצים רדודים, שרידי נמל דור העתיקה, סוסוני ים ודיונונים.",lat:32.61,lng:34.91,color:"#06b6d4",route:["כניסה מהמפרץ המוגן בחוף דור.","ירידה ל-5 מ' ושחייה בין האיונים והסלעים.","סיור מעל שרידי הנמל העתיק בעומק 6–10 מ'.","חזרה דרך המפרץ הרדוד תוך חיפוש סוסוני ים.","יציאה רגלית מהמפרץ."]},
+{id:12,name:"הפארק הארכיאולוגי התת-ימי — קיסריה",area:"נמל קיסריה העתיק",depth:9,depthLabel:"4–9 מ'",tracks:[1,4],entry:"חוף — דרך מועדון הצלילה בנמל",season:"כל השנה; כניסה בתשלום ובתיאום עם המועדון המקומי",hl:"נמל הורדוס הטבוע: שוברי גלים, עוגנים, מטען ספינות ומסלול מסומן עם תחנות הסבר.",lat:32.50,lng:34.89,color:"#0284c7",route:["כניסה ממדרגות המועדון בנמל וירידה ל-4 מ'.","הליכה במסלול המסומן מתחנה לתחנה: שובר הגלים ההרודיאני, העוגנים ומטען הספינה.","העמקה מרבית 9 מ' בקצה המסלול החיצוני.","חזרה במסלול הפנימי הרדוד.","יציאה במדרגות המועדון."]},
+{id:13,name:"מכמורת",area:"חוף מכמורת / מפרץ בננה",depth:12,depthLabel:"עד 12 מ'",tracks:[1,4],entry:"חוף",season:"צבי ים מקננים בקיץ — זהירות על החוף",hl:"מפרץ שקט, ריף סלעי וסיכוי גבוה לצבי ים. אהוב על צוללים חופשיים.",lat:32.40,lng:34.86,color:"#0891b2",route:["כניסה מהמפרץ החולי ושחייה לכיוון הריף הצפוני.","ירידה ל-7 מ' וסיור לאורך הריף.","העמקה עד 12 מ' בקצה החיצוני.","חזרה לאורך הריף בעומק רדוד.","יציאה מהמפרץ."]},
+{id:14,name:"כרישי חדרה",area:"מול תחנת הכוח חדרה",depth:8,depthLabel:"עד 8 מ'",tracks:[1,2],entry:"חוף",season:"עונתי! נובמבר–אפריל בלבד, כשהמים החמים מהתחנה מושכים כרישים",hl:"להקות כרישים (סנפירתן ועפרורי) במים החמים של תחנת הכוח — תופעה עולמית ייחודית. צפייה מהקרקעית, בלי לגעת ובלי להאכיל.",lat:32.47,lng:34.88,color:"#b45309",route:["כניסה זהירה מהחוף הסלעי מצפון לשפך.","ירידה לקרקעית ב-6–8 מ' והתייצבות במקום — הכרישים עוברים לידכם.","שמירה על פרופיל נמוך, בלי תנועות חדות ובלי רדיפה אחרי הכרישים.","יציאה מבוקרת בנקודת הכניסה כשהאוויר מאפשר.","שטיפת ציוד במים מתוקים — זרם חלש אפשרי ליד השפך."]},
+{id:15,name:"ריפי הרצליה",area:"מול מרינה הרצליה",depth:18,depthLabel:"עד 18 מ'",tracks:[1,2,4],entry:"סירה / חוף",season:"כל השנה",hl:"ריפים סלעיים ושרידי מבנים, נגישות מצוינת ממרינה הרצליה.",lat:32.16,lng:34.79,color:"#0e7490",route:["ירידה מהסירה / כניסה מהחוף אל הריף ב-10 מ'.","סיור לאורך קו הריף צפונה בעומק 12–18 מ'.","חיפוש תמנונים ומורנות בסדקים.","חזרה דרומה בעומק רדוד יותר.","עלייה ועצירת בטיחות."]},
+{id:16,name:"ריף גורדון — תל אביב",area:"מול חוף גורדון, תל אביב",depth:14,depthLabel:"עד 14 מ'",tracks:[1,4],entry:"חוף",season:"כל השנה; עמוס בקיץ",hl:"הריף העירוני של תל אביב — נגיש, מגוון ומלא חיים, דקות מהטיילת.",lat:32.08,lng:34.76,color:"#06b6d4",route:["כניסה מחוף גורדון ושחייה מערבה מעל החול.","ירידה לריף ב-9 מ' וסיור לאורך הסלעים.","העמקה עד 14 מ' בקצה המערבי.","חזרה מזרחה בעקבות קו הריף.","יציאה בחוף גורדון."]},
+{id:17,name:"פלמחים",area:"חוף פלמחים",depth:16,depthLabel:"עד 16 מ'",tracks:[1,2,4],entry:"חוף",season:"כל השנה",hl:"ריף כורכר ארוך, קשתות ומעברים קטנים, להקות ברקודות.",lat:31.93,lng:34.69,color:"#0891b2",route:["כניסה מהחוף ושחייה לריף הכורכר.","ירידה ל-10 מ' וסיור בין הקשתות.","המשך לאורך הריף עד 16 מ'.","חזרה בעומק 8 מ' לאורך אותו קו.","יציאה בנקודת הכניסה."]},
+{id:18,name:"ריפי אשדוד",area:"מול חופי אשדוד",depth:20,depthLabel:"עד 20 מ'",tracks:[2],entry:"סירה",season:"ראות משתנה; קיץ מומלץ",hl:"ריפים טבעיים ומלאכותיים מול אשדוד, פחות צפוף מהאתרים הצפוניים.",lat:31.82,lng:34.62,color:"#0369a1",route:["ירידה מהסירה אל הריף ב-14 מ'.","סיור הקפי סביב גושי הריף הראשיים.","העמקה עד 20 מ' בצד החיצוני.","עלייה הדרגתית תוך הקפה שנייה רדודה.","עצירת בטיחות וחזרה לסירה."]},
+{id:19,name:"אשקלון",area:"מול חוף אשקלון / המרינה",depth:18,depthLabel:"עד 18 מ'",tracks:[1,2],entry:"סירה / חוף",season:"כל השנה",hl:"התחנה האחרונה בים התיכון לפני הקפיצה לאילת — ריפים ושרידי נמל עתיק.",lat:31.68,lng:34.55,color:"#0284c7",route:["כניסה מהמרינה / ירידה מהסירה לריף ב-12 מ'.","סיור לאורך הריף ושרידי המבנים.","העמקה מרבית 18 מ'.","חזרה רדודה לאורך קו החוף התת-ימי.","יציאה בנקודת ההתחלה."]},
+{id:20,name:"שמורת חוף האלמוגים — אילת",area:"אילת — החוף הדרומי",depth:18,depthLabel:"עד 18 מ' (במסלול המסומן)",tracks:[1,4],entry:"חוף — מהמזחים המסומנים",season:"כל השנה; כניסה בתשלום לרשות הטבע והגנים, מסלולים מסומנים בלבד",hl:"שונית האלמוגים הצפונית בעולם: גני אלמוגים, דגי שונית צבעוניים וראות פנטסטית.",lat:29.51,lng:34.92,color:"#db2777",route:["כניסה אך ורק מהמזח המסומן — אין לדרוך על השונית.","שחייה מעל המסלול המסומן בחבלים בעומק 6–12 מ'.","סיור לאורך קיר השונית עד 18 מ' במסלולים המותרים.","חזרה למזח באותו מסלול.","יציאה מהמזח ושטיפה במים מתוקים."]},
+{id:21,name:"הסט\"יל — אילת",area:"אילת — מול חוף קצא\"א / הדרומי",depth:30,depthLabel:"עד 30 מ'",tracks:[2,3],entry:"חוף / סירה",season:"כל השנה",hl:"ספינת טילים של חיל הים שהוטבעה ב-1994 — הטבועה המפורסמת של אילת, מכוסה אלמוגים רכים.",lat:29.515,lng:34.925,color:"#9d174d",route:["כניסה מהחוף וירידה לאורך המדרון החולי ל-20 מ'.","הגעה לגשר הסט\"יל וסיור סיפון.","ירידה לקרקעית ב-30 מ' והקפה חיצונית מלאה.","עלייה לאורך הגוף ועצירת בטיחות מעל הסיפון.","חזרה לחוף בעומק 5–8 מ' מעל המדרון."]},
+{id:22,name:"שולחנות נפטון / הנסיכה",area:"אילת — חוף הנסיכה",depth:30,depthLabel:"רדוד עד 30 מ'+",tracks:[1,2,3,4],entry:"חוף",season:"כל השנה; החלק העמוק למנוסים בלבד",hl:"פלטות אלמוגים ענקיות דמויות שולחנות במים רדודים, וקיר שצונח לעומק — אתר אחד לכל הרמות.",lat:29.495,lng:34.91,color:"#be185d",route:["כניסה מחוף הנסיכה ושחייה מעל שולחנות האלמוגים ב-6–10 מ' (מסלול רדוד).","למנוסים: המשך לאורך הקיר היורד עד העומק המתוכנן (עד 30 מ' במסלול הרגיל).","סיור חזרה לאורך הקיר בעומק עולה.","סיום מעל השולחנות הרדודים — מושלם לעצירת בטיחות טבעית.","יציאה בחוף הנסיכה."]},
+{id:23,name:"הגנים היפניים — אילת",area:"אילת — החוף הדרומי",depth:20,depthLabel:"עד 20 מ'",tracks:[1,2,4],entry:"חוף",season:"כל השנה",hl:"גני אלמוגים מדורגים כמו טרסות יפניות — מהאתרים היפים בים סוף.",lat:29.505,lng:34.918,color:"#e11d48",route:["כניסה מהחוף וירידה לטרסה הראשונה ב-8 מ'.","ירידה מדורגת בין גני האלמוגים עד 20 מ'.","סיור לאורך הטרסות תוך שמירה על ציפה מושלמת מעל האלמוגים.","עלייה מדורגת חזרה בין הגנים.","יציאה בנקודת הכניסה."]},
+{id:24,name:"דולפין ריף — אילת",area:"אילת — דולפין ריף",depth:14,depthLabel:"עד 14 מ'",tracks:[1,4],entry:"חוף — דרך האתר",season:"כל השנה; בתיאום עם מרכז הצלילה של האתר",hl:"צלילה מודרכת במתחם הדולפינים — מפגש קרוב עם דולפינים בסביבתם, לצד ריף עשיר.",lat:29.525,lng:34.935,color:"#f59e0b",route:["כניסה מודרכת בלבד עם מדריך האתר מהמזח.","ירידה ל-8–14 מ' וסיור במתחם הפתוח.","הדולפינים ניגשים מיוזמתם — אין לרדוף ואין לגעת.","סיור ריף קצר במתחם.","יציאה מודרכת במזח."]},
+{id:25,name:"אתר האוניברסיטה — אילת",area:"אילת — מול המכון הבין-אוניברסיטאי",depth:25,depthLabel:"עד 25 מ'",tracks:[2,4],entry:"חוף",season:"כל השנה",hl:"שונית עמוקה יחסית ועשירה מול המכון למדעי הים — אהוב על צוללים חוזרים ועל חופשיים מנוסים בקטע הרדוד.",lat:29.50,lng:34.915,color:"#7c3aed",route:["כניסה מהחוף מול המכון וירידה לאורך המדרון.","סיור בשונית בעומק 15–25 מ'.","חיפוש צבי ים וחתולי ים על החול.","עלייה הדרגתית לאורך המדרון.","יציאה בנקודת הכניסה."]}
+];
+var trackNames={1:"⭐ כוכב אחד",2:"⭐⭐ שני כוכבים",3:"🎖️ דייבמסטר ומדריך",4:"🤿 מכשירים + חופשית"};
+var activeId=1, filter="all";
+function filtered(){return filter==="all"?SITES:SITES.filter(function(s){return s.tracks.indexOf(+filter)>-1})}
+function mapPos(s){ if(s.id<=19){ var y=5+(s.id-1)*(66/18); var x=34+((s.id%3)*7); return {x:x, y:y}; } var eilatIdx=s.id-20; return {x:28+(eilatIdx%3)*13, y:84+Math.floor(eilatIdx/3)*7}; }
+function renderMap(list){
+ var cm=document.getElementById('coastMap'); cm.querySelectorAll('.mapDot,.mapLabel').forEach(function(e){e.remove()});
+ list.forEach(function(s){var p=mapPos(s); var b=document.createElement('button'); b.className='mapDot'+(s.id===activeId?' active':''); b.style.left=p.x+'%'; b.style.top=p.y+'%'; b.textContent=s.id; b.title=s.name; b.setAttribute('aria-label',s.name); b.onclick=function(){openSite(s.id)}; cm.appendChild(b); var l=document.createElement('span'); l.className='mapLabel'; l.style.left=p.x+'%'; l.style.top=p.y+'%'; l.textContent=s.name; cm.appendChild(l); if(s.id===activeId){var boat=document.getElementById('mapBoat'); boat.style.left='calc('+p.x+'% - 38px)'; boat.style.top='calc('+p.y+'% - 18px)';}});
+}
+function render(){
+ var list=filtered(); renderMap(list);
+ document.getElementById('count').textContent="מוצגים "+list.length+" מתוך "+SITES.length+" אתרים";
+ document.getElementById('trackLine').innerHTML=list.map(function(s){return '<button class="stop '+(s.id===activeId?'active':'')+'" onclick="openSite('+s.id+')"><span class="dot"></span><span><b>'+s.name+'</b><br><small style="color:var(--muted)">'+s.area+' • '+s.depthLabel+'</small></span></button>'}).join('');
+ document.getElementById('cards').innerHTML=list.map(function(s){return '<button class="card" onclick="openSite('+s.id+')"><div class="cardTop" style="background:linear-gradient(135deg,'+s.color+',#062b4a)"><small>תחנה '+s.id+' • '+s.area+'</small><h3>'+s.name+'</h3></div><div class="cardBody"><div style="line-height:1.6">'+s.hl+'</div><div class="meta"><span class="pill">🌊 '+s.depthLabel+'</span><span class="pill">'+s.entry+'</span>'+s.tracks.map(function(t){return '<span class="pill">'+trackNames[t]+'</span>'}).join('')+'</div><div style="margin-top:10px;font-weight:900;color:var(--sea)">למפת הגעה + המסלול הימי ←</div></div></button>'}).join('');
+}
+function openSite(id){
+ activeId=id; var s=SITES.find(function(x){return x.id===id});
+ var bbox=(s.lng-0.012)+","+(s.lat-0.008)+","+(s.lng+0.012)+","+(s.lat+0.008);
+ var osm="https://www.openstreetmap.org/export/embed.html?bbox="+bbox+"&layer=mapnik&marker="+s.lat+","+s.lng;
+ var gmaps="https://www.google.com/maps/search/?api=1&query="+s.lat+","+s.lng;
+ var steps=s.route.map(function(r){return '<li>'+r+'</li>'}).join('');
+ document.getElementById('sheet').innerHTML='<div class="sheetHead" style="background:linear-gradient(135deg,'+s.color+',#062b4a)"><button class="closeBtn" onclick="closeModal()">✕ סגירה</button><small>תחנה '+s.id+' מתוך 25 • '+s.area+'</small><h2 style="margin:6px 0;font-size:32px">'+s.name+'</h2><div>'+s.hl+'</div></div><div class="sheetBody">'
+ +'<div class="grid"><div class="kv"><b>עומק מרבי</b><span>'+s.depthLabel+'</span></div><div class="kv"><b>סוג כניסה</b><span style="font-size:14px">'+s.entry+'</span></div><div class="kv"><b>מסלולים מתאימים</b><span style="font-size:13px">'+s.tracks.map(function(t){return trackNames[t]}).join(' • ')+'</span></div><div class="kv"><b>עונתיות / הערות</b><span style="font-size:13px">'+s.season+'</span></div></div>'
+ +'<h3>📍 מפת הגעה — איפה חונים ונכנסים למים</h3><iframe class="map" loading="lazy" src="'+osm+'" title="מפת הגעה"></iframe><p><a class="btn" target="_blank" rel="noopener" href="'+gmaps+'">🧭 פתיחה ב-Google Maps לניווט</a></p>'
+ +'<h3>🧭 המסלול הימי — מהירידה למים ועד היציאה</h3><div class="depthBar"></div><small style="color:var(--muted)">פרופיל עומק סכמטי: רדוד ← עמוק ('+s.depthLabel+') ← עלייה הדרגתית ועצירת בטיחות ב-5 מ\'</small><ol class="steps">'+steps+'</ol>'
+ +'<div class="safetyBox" style="margin-top:14px">לפני הצלילה: בדקו תחזית ים וזרמים, ודאו תיאומים והיתרים, וצללו עם מועדון מקומי שמכיר את האתר. המסלול כאן הוא תיאור תכנוני כללי — לא הוראת ניווט מחייבת.</div>'
+ +'<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="sailBtn" onclick="sailNext()">⛵ הפלג לאתר הבא</button></p></div>';
+ document.getElementById('modal').classList.add('open'); render();
+ document.getElementById('modal').scrollTop=0;
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function sailNext(){var list=filtered(); var idx=list.findIndex(function(x){return x.id===activeId}); var nxt=list[(idx+1)%list.length]||SITES[0]; openSite(nxt.id); window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('nextBtn').addEventListener('click',function(){closeModal();sailNext();});
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});c.classList.add('active');filter=c.dataset.filter;render();})});
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+render();
+</script>
+</body>
+</html>
