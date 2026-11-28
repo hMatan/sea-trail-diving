@@ -70,6 +70,33 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--se
 .depthBar{height:14px;background:linear-gradient(90deg,#7dd3fc,#0369a1,#082f49);border-radius:99px;position:relative;margin:10px 0 4px}
 .seaMap{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#075985}
 .seaMap text{font-family:'Heebo',sans-serif}
+.seaMapWrap{position:relative;cursor:pointer;border-radius:16px}
+.seaMapWrap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.simHint{position:absolute;inset-inline:0;bottom:12px;margin:0 auto;width:max-content;max-width:94%;display:flex;align-items:center;gap:9px;background:rgba(4,30,52,.85);color:#fff;font-weight:800;font-size:15px;padding:8px 16px 8px 10px;border-radius:999px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.simPlayIcon{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;animation:simPulse 1.8s ease-in-out infinite}
+@keyframes simPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.simPlayIcon{animation:none}}
+.simOverlay{position:fixed;inset:0;background:rgba(2,20,36,.86);display:none;z-index:80;padding:10px;overflow:auto}
+.simOverlay.open{display:block}
+.simSheet{background:var(--card);max-width:860px;margin:12px auto;border-radius:24px;overflow:hidden}
+.simHead{padding:16px 20px;color:#fff;display:flex;align-items:flex-start;gap:10px}
+.simHead h2{margin:4px 0;font-size:25px}
+.simScene{cursor:pointer;line-height:0;background:#075985}
+.simScene svg{width:100%;height:auto;display:block}
+.simScene text{font-family:'Heebo',sans-serif}
+.simBody{padding:14px 20px 20px}
+.simHud{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:4px}
+.simDepth{background:#062b4a;color:#fff;border-radius:12px;padding:10px 14px;font-weight:900;font-size:18px;min-width:140px;display:flex;align-items:center;justify-content:center;text-align:center}
+.simCap{flex:1;min-width:220px;line-height:1.55;background:#f2f8fc;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+@media(prefers-color-scheme:dark){.simCap{background:#0d2c47}}
+.simProg{height:12px;background:#dbeaf3;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+@media(prefers-color-scheme:dark){.simProg{background:#12314e}}
+.simProgFill{height:100%;width:0%;background:linear-gradient(90deg,#00c2a8,#0e6ea8);border-radius:99px}
+.simCtrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.simBtn{border:none;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer;font-family:inherit;background:var(--sea);color:#fff;min-height:44px}
+.simBtn.alt{background:#eef6fb;color:#0a4a7a;border:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.simBtn.alt{background:#12314e;color:#cfeeff}}
+.simTime{color:var(--muted);font-weight:700;font-size:13px}
 </style>
 </head>
 <body>
@@ -98,6 +125,27 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--se
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<div class="simOverlay" id="simOverlay" role="dialog" aria-modal="true" aria-label="סרטון הדמיה של הצלילה">
+ <div class="simSheet">
+  <div class="simHead" id="simHead">
+   <div style="flex:1"><small id="simKicker"></small><h2 id="simTitle"></h2><div id="simSub" style="opacity:.92;line-height:1.55"></div></div>
+   <button class="closeBtn" onclick="closeSim()">✕ סגירה</button>
+  </div>
+  <div class="simScene" id="simScene" title="לחצו כאן להשהיה / המשך הניגון"></div>
+  <div class="simBody">
+   <div class="simHud"><div class="simDepth" id="simDepth">עומק: 0.0 מ'</div><div class="simCap" id="simCap"></div></div>
+   <div class="simProg"><div class="simProgFill" id="simProgFill"></div></div>
+   <div class="simCtrls">
+    <button class="simBtn" id="simPlayBtn" onclick="simToggle()">⏸ השהה</button>
+    <button class="simBtn alt" onclick="simRestart()">↺ התחל מחדש</button>
+    <button class="simBtn alt" onclick="closeSim()">✕ סגור</button>
+    <span class="simTime" id="simTime"></span>
+    <span class="simTime">לחיצה על הסרטון משהה / ממשיכה • מבט־צד סכמטי לפי מסלול האתר ועומקיו</span>
+   </div>
+  </div>
+ </div>
+</div>
 
 <script>
 var SITES=[
@@ -222,7 +270,7 @@ function seaMap(s){
  else { top='<path d="M0,0 L640,0 L640,30 C520,52 380,40 250,56 C150,68 70,62 0,50 Z" fill="#f4d47c"/><text x="622" y="24" text-anchor="end" font-size="15" font-weight="800" fill="#92600a">🏖️ החוף — כאן נכנסים למים</text><path d="M'+first.x+','+(first.y-48)+' L'+first.x+','+(first.y-16)+'" stroke="#16a34a" stroke-width="4"/><path d="M'+(first.x-7)+','+(first.y-24)+' L'+first.x+','+(first.y-12)+' L'+(first.x+7)+','+(first.y-24)+'" fill="none" stroke="#16a34a" stroke-width="4"/>'; }
  var wp=''; pts.forEach(function(p){ wp+='<circle cx="'+p.x+'" cy="'+p.y+'" r="5.5" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/><text x="'+p.x+'" y="'+(p.y-12)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#062b4a" style="paint-order:stroke;stroke:#eaf6ff;stroke-width:4">'+p.d+' מ\'</text>'; });
  var credit= s.id>=20 ? '<div style="font-size:12px;color:var(--muted);margin-top:6px">מקור נתוני אתרי אילת: מרכז הצלילה מנטה ישרוטל • המפה סכמטית ומקורית, לצורכי תכנון בלבד</div>' : '<div style="font-size:12px;color:var(--muted);margin-top:6px">מפה סכמטית מקורית לצורכי תכנון — אינה מפת ניווט מדויקת; ודאו תנאים ומסלול עם מועדון מקומי</div>';
- return '<svg class="seaMap" viewBox="0 0 640 360" role="img" aria-label="מפת מסלול סכמטית של האתר מתחת למים"><defs><linearGradient id="sg'+s.id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#075985"/></linearGradient></defs><rect width="640" height="360" fill="url(#sg'+s.id+')"/>'+deco+top+'<polyline points="'+ret+'" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-dasharray="3 7" opacity=".8"/><polyline points="'+line+'" fill="none" stroke="#082f49" stroke-width="3.5" stroke-dasharray="0.5 8" stroke-linecap="round"/>'+featSVG(sea.feat, Math.min(last.x+16,540), Math.min(last.y+8,268), sea.label)+wp+'<text x="14" y="348" font-size="13" font-weight="700" fill="#e0f2fe">• • • מסלול הלוך &nbsp;&nbsp; - - - מסלול חזרה רדוד יותר</text></svg>'+credit;
+ return '<div class="seaMapWrap" role="button" tabindex="0" title="לחצו להפעלת סרטון הדמיה של הצלילה" onclick="openSim('+s.id+')" onkeydown="if(event.keyCode===13){event.preventDefault();openSim('+s.id+')}"><svg class="seaMap" viewBox="0 0 640 360" role="img" aria-label="מפת מסלול סכמטית של האתר מתחת למים"><defs><linearGradient id="sg'+s.id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#075985"/></linearGradient></defs><rect width="640" height="360" fill="url(#sg'+s.id+')"/>'+deco+top+'<polyline points="'+ret+'" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-dasharray="3 7" opacity=".8"/><polyline points="'+line+'" fill="none" stroke="#082f49" stroke-width="3.5" stroke-dasharray="0.5 8" stroke-linecap="round"/>'+featSVG(sea.feat, Math.min(last.x+16,540), Math.min(last.y+8,268), sea.label)+wp+'<text x="14" y="348" font-size="13" font-weight="700" fill="#e0f2fe">• • • מסלול הלוך &nbsp;&nbsp; - - - מסלול חזרה רדוד יותר</text></svg><div class="simHint"><span class="simPlayIcon">▶</span> לחצו להפעלת סרטון הדמיה</div></div>'+credit;
 }
 function openSite(id){
  activeId=id; var s=SITES.find(function(x){return x.id===id});
@@ -240,8 +288,123 @@ function openSite(id){
  document.getElementById('modal').classList.add('open'); render();
  document.getElementById('modal').scrollTop=0;
 }
-function closeModal(){document.getElementById('modal').classList.remove('open')}
+function closeModal(){closeSim();document.getElementById('modal').classList.remove('open')}
 function sailNext(){var list=filtered(); var idx=list.findIndex(function(x){return x.id===activeId}); var nxt=list[(idx+1)%list.length]||SITES[0]; openSite(nxt.id); window.scrollTo({top:0,behavior:'smooth'});}
+/* ===== Diver simulation player (data-driven from SEA marks + route steps) ===== */
+var SIM={site:null,kf:[],cum:[],total:0,t:0,playing:false,raf:0,last:0,flip:1,nWp:0};
+function simY(d,sm){return 74+(d/sm)*272}
+function buildSim(s){
+ var sea=SEA[s.id]||{feat:'reef',label:'ריף',marks:[Math.max(3,Math.round(s.depth/2)),s.depth]};
+ var marks=sea.marks.slice(), n=marks.length; SIM.nWp=n;
+ var maxD=Math.max(s.depth,marks[n-1],8), sm=maxD*1.18;
+ var entryX=566, featX=118;
+ var pts=marks.map(function(d,i){var tt=(i+1)/n; return {x:Math.round(entryX-tt*(entryX-featX)), y:Math.round(simY(d,sm)), d:d};});
+ var last=pts[n-1], i;
+ var grid=''; [5,10,15,20,25,30,35,40].forEach(function(gd){ if(gd<maxD){ var gy=Math.round(simY(gd,sm)); grid+='<line x1="0" y1="'+gy+'" x2="640" y2="'+gy+'" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 6" opacity=".32"/><text x="634" y="'+(gy-5)+'" text-anchor="end" font-size="12" font-weight="700" fill="#e0f2fe">'+gd+' מ\'</text>'; }});
+ var bed='M640,'+(Math.round(simY(0,sm))+36); pts.forEach(function(p){bed+=' L'+p.x+','+(p.y+30)}); bed+=' L0,'+(last.y+36)+' L0,400 L640,400 Z';
+ var wps=''; pts.forEach(function(p,i){ wps+='<circle id="simWp'+i+'" cx="'+p.x+'" cy="'+p.y+'" r="6" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/><text x="'+p.x+'" y="'+(p.y-13)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" style="paint-order:stroke;stroke:#075985;stroke-width:4">'+p.d+' מ\'</text>'; });
+ var pathPts=pts.map(function(p){return p.x+','+p.y}).join(' ');
+ var shore = sea.boat
+  ? '<text x="'+entryX+'" y="36" font-size="30" text-anchor="middle">⛵</text><line x1="'+entryX+'" y1="46" x2="'+entryX+'" y2="70" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 3"/><text x="'+(entryX-14)+'" y="62" text-anchor="end" font-size="13" font-weight="800" fill="#ffffff" style="paint-order:stroke;stroke:#075985;stroke-width:3">ירידה מהסירה על חבל האתר</text>'
+  : '<path d="M640,0 L640,74 L594,74 C598,50 612,28 640,20 Z" fill="#f4d47c"/><text x="630" y="17" text-anchor="end" font-size="13.5" font-weight="800" fill="#ffffff" style="paint-order:stroke;stroke:#075985;stroke-width:3">🏖️ החוף — כאן נכנסים למים</text>';
+ var bubbles=''; for(i=0;i<6;i++){ bubbles+='<circle class="simBub" cx="'+(-31-(i%3)*6)+'" cy="-8" r="'+(1.8+(i%3)*0.9)+'" fill="#e0f2fe" opacity=".7"/>'; }
+ var svg='<svg viewBox="0 0 640 400" role="img" aria-label="הדמיית צלילה במבט צד — מהכניסה למים ועד האתר">'
+ +'<defs><linearGradient id="simGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".45" stop-color="#0e6ea8"/><stop offset="1" stop-color="#063a5e"/></linearGradient></defs>'
+ +'<rect width="640" height="400" fill="url(#simGrad)"/>'
+ +'<rect x="0" y="0" width="640" height="74" fill="#cdeffb" opacity=".5"/>'
+ + grid
+ +'<path d="'+bed+'" fill="#082f49" opacity=".5"/>'
+ +'<line x1="0" y1="74" x2="640" y2="74" stroke="#ffffff" stroke-width="2.5" opacity=".85"/>'
+ + shore
+ +'<polyline points="'+entryX+',74 '+pathPts+'" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".7"/>'
+ +'<circle cx="'+last.x+'" cy="'+(last.y+8)+'" r="88" fill="#7dd3fc" opacity=".16"/>'
+ + featSVG(sea.feat, Math.max(last.x-4,88), Math.min(last.y+14,312), sea.label)
+ + wps
+ +'<g id="simTag" opacity="0"><rect id="simTagBg" rx="9" fill="#062b4a"/><text id="simTagTx" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff"></text></g>'
+ +'<g id="simDiver"><g id="simDiverFlip"><g id="simBubbles">'+bubbles+'</g>'
+ +'<rect x="-8" y="-12.5" width="19" height="6.5" rx="3.2" fill="#facc15" stroke="#a16207" stroke-width="1"/>'
+ +'<path d="M-23,-1.5 L14,-1.5 L18,3 L-19,4.5 Z" fill="#10222f"/>'
+ +'<circle cx="-27" cy="0" r="6.5" fill="#10222f"/><rect x="-34" y="-3" width="10" height="5.5" rx="2.4" fill="#7dd3fc"/>'
+ +'<path d="M7,3 L20,8 L13,11 L3,5 Z" fill="#10222f"/>'
+ +'<g id="simFin"><path d="M19,6 L37,13 L38,5 L21,1.5 Z" fill="#ff6b35"/></g>'
+ +'<path d="M6,-3.5 L19,-9 L16,-3.5 L6,-0.5 Z" fill="#10222f"/>'
+ +'</g></g></svg>';
+ document.getElementById('simScene').innerHTML=svg;
+ var route=s.route, lastStep=route[route.length-1];
+ var kf=[{x:entryX,y:74,d:0,label:'נקודת הכניסה למים',cap:route[0],wp:-1}];
+ pts.forEach(function(p,i){ kf.push({x:p.x,y:p.y,d:p.d,label:(i===n-1? sea.label+' — '+p.d+' מ\'': 'תחנת עומק '+p.d+' מ\''),cap:(i===0?route[0]:(i===n-1?(route[2]||lastStep):(route[1]||lastStep))),wp:i}); });
+ kf.push({x:last.x-30,y:last.y-2,d:last.d,label:sea.label+' — סיור באתר',cap:(route[2]||lastStep),wp:n-1});
+ kf.push({x:last.x-12,y:Math.max(84,last.y-20),d:Math.max(3,last.d-2),label:sea.label+' — סיור באתר',cap:(route[2]||lastStep),wp:n-1});
+ kf.push({x:last.x+10,y:last.y-4,d:last.d,label:sea.label+' — סוף הסיור, מתחילים חזרה',cap:(route[2]||lastStep),wp:n-1});
+ for(var j=n-2;j>=0;j--){ var rd=Math.max(3,Math.round(marks[j]*0.55)); kf.push({x:pts[j].x,y:Math.round(simY(rd,sm)),d:rd,label:'מסלול חזרה רדוד — '+rd+' מ\'',cap:(route[3]||lastStep),wp:j}); }
+ var sx=entryX-46;
+ kf.push({x:sx,y:Math.round(simY(5,sm)),d:5,label:'עצירת בטיחות — 5 מ\'',cap:lastStep,wp:-1});
+ kf.push({x:sx,y:Math.round(simY(5,sm)),d:5,label:'עצירת בטיחות — 5 מ\' (ממתינים)',cap:lastStep,wp:-1,dwell:3.4});
+ kf.push({x:entryX,y:74,d:0,label:'יציאה מהמים בנקודת הכניסה',cap:lastStep,wp:-1});
+ var target=Math.min(38,Math.max(24,20+n*2.4)), raw=0;
+ for(i=1;i<kf.length;i++){ var a=kf[i-1],b=kf[i]; var dist=Math.sqrt((b.x-a.x)*(b.x-a.x)+(b.y-a.y)*(b.y-a.y)); b.dur=(b.dwell? b.dwell : Math.max(1.7,dist/30)); raw+=b.dur; }
+ var scf=target/raw; SIM.total=0; SIM.cum=[0];
+ for(i=1;i<kf.length;i++){ kf[i].dur*=scf; SIM.total+=kf[i].dur; SIM.cum.push(SIM.total); }
+ SIM.kf=kf;
+}
+function simPosAt(t){
+ var kf=SIM.kf; if(!kf.length) return {x:0,y:0,d:0,seg:0,p:0};
+ if(t<=0) return {x:kf[0].x,y:kf[0].y,d:0,seg:0,p:0};
+ for(var i=1;i<kf.length;i++){ if(t<=SIM.cum[i]||i===kf.length-1){ var a=kf[i-1],b=kf[i]; var p=b.dur>0? Math.min(1,Math.max(0,(t-SIM.cum[i-1])/b.dur)):1; var e=p*p*(3-2*p); return {x:a.x+(b.x-a.x)*e, y:a.y+(b.y-a.y)*e, d:a.d+(b.d-a.d)*e, seg:i, p:p}; } }
+ var L=kf[kf.length-1]; return {x:L.x,y:L.y,d:L.d,seg:kf.length-1,p:1};
+}
+function fmtT(sec){var m=Math.floor(sec/60),ss=Math.floor(sec%60); return m+':'+(ss<10?'0':'')+ss}
+function simRender(){
+ var diver=document.getElementById('simDiver'); if(!diver||!SIM.kf.length) return;
+ var pos=simPosAt(SIM.t), kf=SIM.kf, target=kf[pos.seg]||kf[0];
+ if(pos.seg>0){ var dx=kf[pos.seg].x-kf[pos.seg-1].x; if(dx<-2) SIM.flip=1; else if(dx>2) SIM.flip=-1; }
+ var bobY=Math.sin(SIM.t*2.3)*2.4;
+ diver.setAttribute('transform','translate('+pos.x.toFixed(1)+','+(pos.y+bobY).toFixed(1)+')');
+ document.getElementById('simDiverFlip').setAttribute('transform','scale('+SIM.flip+',1)');
+ document.getElementById('simFin').setAttribute('transform','rotate('+(Math.sin(SIM.t*7)*17).toFixed(1)+' 19 5)');
+ var bubs=document.querySelectorAll('.simBub');
+ for(var i=0;i<bubs.length;i++){ var rise=(SIM.t*20+i*19)%52; bubs[i].setAttribute('cy',(-8-rise).toFixed(1)); bubs[i].setAttribute('cx',(-31-(i%3)*6+Math.sin(SIM.t*2+i*1.7)*2).toFixed(1)); bubs[i].setAttribute('opacity',(0.75*(1-rise/56)).toFixed(2)); }
+ for(var w=0;w<SIM.nWp;w++){ var el=document.getElementById('simWp'+w); if(el){ var act=(target.wp===w&&pos.p>0.45); el.setAttribute('fill',act?'#ff6b35':'#ffffff'); el.setAttribute('r',act?'8.5':'6'); } }
+ var tag=document.getElementById('simTag'), tx=document.getElementById('simTagTx'), bg=document.getElementById('simTagBg');
+ if(pos.p>0.5||SIM.t>=SIM.total){ tx.textContent=target.label; var tw=tx.getComputedTextLength()+22; bg.setAttribute('x',-tw/2); bg.setAttribute('y',-14); bg.setAttribute('width',tw); bg.setAttribute('height',25); tx.setAttribute('y',4); tag.setAttribute('transform','translate('+Math.min(566,Math.max(74,pos.x))+','+Math.max(96,pos.y-38)+')'); tag.setAttribute('opacity','1'); }
+ else tag.setAttribute('opacity','0');
+ var done=SIM.t>=SIM.total;
+ document.getElementById('simDepth').textContent='🌊 עומק: '+pos.d.toFixed(1)+' מ\'';
+ document.getElementById('simCap').innerHTML= done? '<b>✅ הצלילה הסתיימה</b><br>הצולל חזר לנקודת הכניסה ויצא מהמים. אפשר להפעיל שוב או לסגור.' : '<b>'+target.label+'</b><br>'+target.cap;
+ document.getElementById('simProgFill').style.width=(SIM.total? (SIM.t/SIM.total*100):0)+'%';
+ document.getElementById('simTime').textContent=fmtT(SIM.t)+' / '+fmtT(SIM.total);
+}
+function simTick(ts){
+ if(!SIM.playing) return;
+ if(!SIM.last) SIM.last=ts;
+ var dt=(ts-SIM.last)/1000; SIM.last=ts; SIM.t+=dt;
+ if(SIM.t>=SIM.total){ SIM.t=SIM.total; SIM.playing=false; simRender(); simPlayBtnUpdate(); return; }
+ simRender(); SIM.raf=requestAnimationFrame(simTick);
+}
+function simPlayBtnUpdate(){ var b=document.getElementById('simPlayBtn'); if(b) b.textContent=SIM.playing?'⏸ השהה':((SIM.total>0&&SIM.t>=SIM.total)?'▶ הפעלה חוזרת':'▶ נגן'); }
+function simPlay(){ if(SIM.t>=SIM.total) SIM.t=0; SIM.playing=true; SIM.last=0; cancelAnimationFrame(SIM.raf); SIM.raf=requestAnimationFrame(simTick); simPlayBtnUpdate(); }
+function simPause(){ SIM.playing=false; cancelAnimationFrame(SIM.raf); simPlayBtnUpdate(); }
+function simToggle(){ if(!SIM.site) return; if(SIM.playing) simPause(); else simPlay(); }
+function simRestart(){ if(!SIM.site) return; SIM.t=0; simRender(); simPlay(); }
+function openSim(id){
+ var s=SITES.find(function(x){return x.id===id}); if(!s) return;
+ SIM.site=s; SIM.t=0; SIM.flip=1; SIM.playing=false; cancelAnimationFrame(SIM.raf);
+ buildSim(s);
+ var sea=SEA[s.id]||{feat:'reef',label:'האתר',boat:false};
+ document.getElementById('simHead').style.background='linear-gradient(135deg,'+s.color+',#062b4a)';
+ document.getElementById('simKicker').textContent='תחנה '+s.id+' מתוך '+SITES.length+' • '+s.area+' • עומק מרבי '+s.depthLabel;
+ document.getElementById('simTitle').textContent='🎬 סרטון הדמיה — '+s.name;
+ document.getElementById('simSub').textContent=(sea.boat?'הצולל יורד מהסירה על חבל האתר':'הצולל נכנס למים מהחוף')+', שוחה לאורך מסלול האתר דרך תחנות העומק עד '+sea.label+', מסייר בו — וחוזר במסלול רדוד יותר, עם עצירת בטיחות ב-5 מ\' ויציאה בנקודת הכניסה.';
+ document.getElementById('simOverlay').classList.add('open');
+ document.getElementById('simOverlay').scrollTop=0;
+ simRender(); simPlayBtnUpdate();
+ var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!rm) simPlay();
+}
+function closeSim(){ if(SIM.playing) simPause(); SIM.playing=false; cancelAnimationFrame(SIM.raf); var o=document.getElementById('simOverlay'); if(o) o.classList.remove('open'); }
+document.getElementById('simScene').addEventListener('click',function(){simToggle()});
+document.getElementById('simOverlay').addEventListener('click',function(e){if(e.target===this)closeSim()});
+document.addEventListener('keydown',function(e){if(e.keyCode===27)closeSim()});
 document.getElementById('nextBtn').addEventListener('click',function(){closeModal();sailNext();});
 document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});c.classList.add('active');filter=c.dataset.filter;render();})});
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
