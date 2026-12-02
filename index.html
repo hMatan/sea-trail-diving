@@ -5,30 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>שביל הים בצלילה — אתר אינטראקטיבי</title>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Varela+Round&display=swap" rel="stylesheet">
+<title>SEA ISRAEL — שביל ישראל בים | שביל הים בצלילה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--deep:#062b4a;--mid:#0a4a7a;--sea:#0e6ea8;--foam:#e6f6ff;--sand:#ffdf8a;--accent:#ff6b35;--accent2:#00c2a8;--card:#ffffff;--text:#0b2239;--muted:#5a6d80;--line:#dbeaf3}
-@media(prefers-color-scheme:dark){:root{--card:#0f2e4a;--text:#eaf6ff;--muted:#a9c2d6;--line:#1e4566;--foam:#0a2a44}}
-*{box-sizing:border-box} body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:linear-gradient(180deg,#041e36 0%,#0a4a7a 340px,#eaf6fd 341px,#eaf6fd 100%);color:var(--text)} @media(prefers-color-scheme:dark){body{background:linear-gradient(180deg,#020f1e 0%,#062b4a 340px,#071e33 341px,#071e33 100%)}}
+:root{--deep:#092b49;--mid:#035ea6;--sea:#01a5c6;--foam:#eaf7fb;--sand:#c2b59b;--accent:#f26921;--accent2:#01a5c6;--card:#ffffff;--text:#092b49;--muted:#4d6478;--line:#d7e6ee;--lightblue:#9cdaeb}
+@media(prefers-color-scheme:dark){:root{--card:#0d3355;--text:#eef7fb;--muted:#a9c6d8;--line:#1d4a6e;--foam:#092b49}}
+*{box-sizing:border-box} body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:linear-gradient(180deg,#092b49 0%,#035ea6 380px,#eef7fa 381px,#eef7fa 100%);color:var(--text)} @media(prefers-color-scheme:dark){body{background:linear-gradient(180deg,#051a2e 0%,#092b49 380px,#071e33 381px,#071e33 100%)}}
 button,[role=button]{min-height:44px}
-.hero{color:#fff;padding:28px 18px 10px;max-width:1200px;margin:0 auto}
-.hero h1{font-family:'Varela Round',sans-serif;font-size:clamp(32px,6vw,58px);line-height:1;margin:0}
-.hero p{max-width:720px;font-size:18px;line-height:1.6;opacity:.92}
-.badge{display:inline-flex;background:#fff;color:#062b4a;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
-.controls{max-width:1200px;margin:0 auto 14px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#062b4a;border-radius:0 0 20px 20px}
+.hero{color:#fff;padding:34px 18px 16px;max-width:1200px;margin:0 auto;text-align:center}
+.hero h1{font-family:'Oswald','Heebo',sans-serif;font-style:italic;font-size:clamp(38px,7vw,68px);line-height:1;margin:10px 0 2px;letter-spacing:1px}
+.hero .hebTitle{font-size:clamp(22px,4vw,34px);font-weight:900;font-style:italic}
+.hero p{max-width:760px;margin:10px auto;font-size:18px;line-height:1.6;opacity:.94}
+.tagline{font-size:clamp(19px,3.4vw,27px);font-weight:900;color:var(--sand);font-style:italic;margin:8px 0}
+.logoRing{width:190px;height:190px;margin:0 auto;border:2px solid var(--sand);border-radius:50%;display:grid;place-items:center;position:relative}
+.logoRing:before{content:"";position:absolute;inset:9px;border:1.5px solid var(--sand);border-radius:50%;opacity:.85}
+.logoRing svg{width:128px;height:128px}
+.badge{display:inline-flex;background:var(--sand);color:#092b49;padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px}
+.secWrap{max-width:1200px;margin:0 auto;padding:0 18px}
+.secHead{display:flex;align-items:baseline;gap:14px;margin:34px 0 14px;border-bottom:3px solid var(--sand);padding-bottom:8px}
+.secNum{font-family:'Oswald',sans-serif;font-size:clamp(38px,6vw,56px);font-weight:700;color:var(--sand);line-height:.9;font-style:italic}
+.secHead h2{margin:0;font-size:clamp(26px,4vw,36px);font-weight:900;font-style:italic;color:var(--deep)}
+@media(prefers-color-scheme:dark){.secHead h2{color:#fff}}
+.secCard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;line-height:1.8;box-shadow:0 6px 20px rgba(9,43,73,.08)}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.goal{background:#f2f8fb;border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.65}
+@media(prefers-color-scheme:dark){.goal{background:#123a5c}}
+.goal b{color:var(--mid);display:block;margin-bottom:4px}
+@media(prefers-color-scheme:dark){.goal b{color:var(--lightblue)}}
+.depthScale{display:flex;border-radius:12px;overflow:hidden;margin:14px 0 6px;color:#fff;font-weight:800;text-align:center;font-size:14px}
+.depthScale div{flex:1;padding:12px 6px}
+.clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.club{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--sea);border-radius:14px;padding:16px 18px;line-height:1.7}
+.club h3{margin:0 0 8px;color:var(--mid);font-style:italic}
+@media(prefers-color-scheme:dark){.club h3{color:var(--lightblue)}}
+.club ul{margin:0;padding-inline-start:20px}
+.bioGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.bio{background:linear-gradient(170deg,#fdfbf6,#f4efe3);border:1px solid #d8cdb2;border-radius:18px;padding:22px 24px;line-height:1.85;color:#33302a}
+@media(prefers-color-scheme:dark){.bio{background:linear-gradient(170deg,#1d2733,#141d29);border-color:#3d4a3a;color:#e8e2d2}}
+.bio h3{margin:0 0 4px;font-size:24px;font-style:italic}
+.bio .yrs{color:#8a6d2f;font-weight:900}
+.bio blockquote{margin:14px 0;padding:12px 16px;background:rgba(194,181,155,.25);border-radius:12px;font-size:18px;font-weight:800;font-style:italic}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.swatch{width:104px;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:center;font-size:12.5px;font-weight:700;background:var(--card)}
+.swatch i{display:block;height:52px}
+.merch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.merch span{background:#eef6fb;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700}
+@media(prefers-color-scheme:dark){.merch span{background:#123a5c}}
+.controls{max-width:1200px;margin:0 auto 14px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#092b49;border-radius:0 0 20px 20px}
 .coastWrap{max-width:1200px;margin:0 auto 18px;padding:0 18px}
-.coastPanel{background:linear-gradient(180deg,#0a4a7a,#062b4a);border-radius:24px;padding:18px;color:#fff;overflow:hidden}
+.coastPanel{background:linear-gradient(180deg,#035ea6,#092b49);border-radius:24px;padding:18px;color:#fff;overflow:hidden}
 .coastPanel h2{margin:0 0 6px}
 .coastMap{position:relative;height:560px;background:linear-gradient(90deg,#0e6ea8 0 55%,#f4d47c 55.2% 100%);border-radius:18px;overflow:hidden}
 .coastSvg{position:absolute;inset:0;width:100%;height:100%}
-.mapDot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:#062b4a;border:3px solid #ff6b35;font-weight:900;cursor:pointer;display:grid;place-items:center;font-size:12px;z-index:3;font-family:inherit;padding:0}
-.mapDot.active{background:#ff6b35;color:#fff;transform:scale(1.25)}
+.mapDot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:#092b49;border:3px solid #f26921;font-weight:900;cursor:pointer;display:grid;place-items:center;font-size:12px;z-index:3;font-family:inherit;padding:0}
+.mapDot.active{background:#f26921;color:#fff;transform:scale(1.25)}
 .mapBoat{position:absolute;font-size:34px;z-index:4;transition:all .8s ease;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));pointer-events:none}
-.mapLabel{position:absolute;font-size:11px;font-weight:800;background:rgba(255,255,255,.92);color:#062b4a;padding:2px 6px;border-radius:99px;transform:translate(14px,-8px);white-space:nowrap;z-index:2;pointer-events:none}
+.mapLabel{position:absolute;font-size:11px;font-weight:800;background:rgba(255,255,255,.92);color:#092b49;padding:2px 6px;border-radius:99px;transform:translate(14px,-8px);white-space:nowrap;z-index:2;pointer-events:none}
 @media(max-width:640px){.mapLabel{display:none}.mapLabel.showActive{display:block}}
 .chip{border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit}
-.chip.active{background:var(--sand);color:#062b4a;border-color:var(--sand)}
+.chip.active{background:var(--sand);color:#092b49;border-color:var(--sand)}
 .sailBtn{background:var(--accent);color:#fff;border:none;padding:12px 20px;border-radius:999px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .layout{max-width:1200px;margin:0 auto;padding:6px 18px 40px;display:grid;grid-template-columns:320px 1fr;gap:22px}
 @media(max-width:820px){.layout{grid-template-columns:1fr}}
@@ -48,7 +83,7 @@ button,[role=button]{min-height:44px}
 .cardBody{padding:14px}
 .card h3{margin:0;font-size:20px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.pill{background:#eef6fb;color:#0a4a7a;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.pill{background:#eef6fb;color:#035ea6;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}
 @media(prefers-color-scheme:dark){.pill{background:#123a5c;color:#cfeeff}}
 .safety{max-width:1200px;margin:0 auto 24px;padding:0 18px}
 .safetyBox{background:#fff3cd;border:1px solid #ffe08a;color:#5c4300;border-radius:16px;padding:14px 16px;line-height:1.6}
@@ -65,7 +100,7 @@ iframe.map{width:100%;height:280px;border:0;border-radius:16px;background:#dbeaf
 .steps{list-style:none;padding:0;margin:0;counter-reset:s}
 .steps li{position:relative;padding:10px 44px 10px 10px;background:#f7fbfe;border-radius:12px;margin-bottom:8px;border:1px solid var(--line)} @media(prefers-color-scheme:dark){.steps li{background:#0d2c47}}
 .steps li:before{counter-increment:s;content:counter(s);position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:900}
-.closeBtn{float:left;background:#fff;color:#062b4a;border:none;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;font-family:inherit}
+.closeBtn{float:left;background:#fff;color:#092b49;border:none;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;font-family:inherit}
 a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--sea);color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:800}
 .depthBar{height:14px;background:linear-gradient(90deg,#7dd3fc,#0369a1,#082f49);border-radius:99px;position:relative;margin:10px 0 4px}
 .seaMap{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#075985}
@@ -86,15 +121,15 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--se
 .simScene text{font-family:'Heebo',sans-serif}
 .simBody{padding:14px 20px 20px}
 .simHud{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:4px}
-.simDepth{background:#062b4a;color:#fff;border-radius:12px;padding:10px 14px;font-weight:900;font-size:18px;min-width:140px;display:flex;align-items:center;justify-content:center;text-align:center}
+.simDepth{background:#092b49;color:#fff;border-radius:12px;padding:10px 14px;font-weight:900;font-size:18px;min-width:140px;display:flex;align-items:center;justify-content:center;text-align:center}
 .simCap{flex:1;min-width:220px;line-height:1.55;background:#f2f8fc;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 @media(prefers-color-scheme:dark){.simCap{background:#0d2c47}}
 .simProg{height:12px;background:#dbeaf3;border-radius:99px;overflow:hidden;margin:10px 0 4px}
 @media(prefers-color-scheme:dark){.simProg{background:#12314e}}
-.simProgFill{height:100%;width:0%;background:linear-gradient(90deg,#00c2a8,#0e6ea8);border-radius:99px}
+.simProgFill{height:100%;width:0%;background:linear-gradient(90deg,#01a5c6,#0e6ea8);border-radius:99px}
 .simCtrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .simBtn{border:none;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer;font-family:inherit;background:var(--sea);color:#fff;min-height:44px}
-.simBtn.alt{background:#eef6fb;color:#0a4a7a;border:1px solid var(--line)}
+.simBtn.alt{background:#eef6fb;color:#035ea6;border:1px solid var(--line)}
 @media(prefers-color-scheme:dark){.simBtn.alt{background:#12314e;color:#cfeeff}}
 .simTime{color:var(--muted);font-weight:700;font-size:13px}
 .histCard{background:linear-gradient(160deg,#fdf6e0,#f6e8c8);border:1px solid #d9bd7f;border-radius:14px;padding:16px 18px;margin:16px 0 6px;color:#43330f;box-shadow:inset 0 0 0 4px rgba(217,189,127,.18),0 4px 14px rgba(90,64,10,.12)}
@@ -106,7 +141,7 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--se
 .dedicationCard{background:linear-gradient(170deg,#fdfbf6,#f4efe3);border:1px solid #d8cdb2;border-radius:20px;padding:26px 28px;text-align:center;color:#33302a;box-shadow:0 10px 28px rgba(4,30,52,.35)}
 @media(prefers-color-scheme:dark){.dedicationCard{background:linear-gradient(170deg,#1d2733,#141d29);border-color:#3d4a3a;color:#e8e2d2}}
 .dedicationCard .flame{font-size:34px;line-height:1}
-.dedicationCard h2{margin:8px 0 12px;font-size:27px;font-family:'Varela Round',sans-serif}
+.dedicationCard h2{margin:8px 0 12px;font-size:27px;font-family:'Oswald','Heebo',sans-serif;font-style:italic}
 .dedicationCard p{max-width:760px;margin:0 auto 10px;line-height:1.85;font-size:16.5px}
 .dedicationCard .names{font-weight:800}
 .dedicationCard .blessing{margin-top:16px;font-size:18px;font-weight:900;color:#6d4c0d}
@@ -115,9 +150,15 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--se
 </head>
 <body>
 <header class="hero">
-<span class="badge">⚓ מראש הנקרה ועד אילת • 32 אתרים</span>
-<h1>שביל הים בצלילה <span class="boat" id="boatIcon">⛵</span></h1>
-<p>הסירה יוצאת מהנקרות של ראש הנקרה ומפליגה דרומה לאורך חופי הים התיכון — ועוצרת בכל אתר צלילה. לחצו על תחנה במסע או על כרטיס אתר כדי לראות מפת הגעה ואת המסלול הימי מתחת למים, מרגע הירידה למים ועד היציאה.</p>
+<div class="logoRing" role="img" aria-label="לוגו SEA ISRAEL — צולל זהוב מעל מפת ישראל">
+<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M118 12 L132 26 L130 52 L140 78 L134 108 L142 142 L128 182 L112 160 L104 122 L92 96 L84 62 L92 34 Z" fill="#9cdaeb" stroke="#ffffff" stroke-width="3"/><path d="M118 12 L132 26 L130 52 L140 78 L134 108 L142 142 L128 182 L112 160 L104 122 L92 96 L84 62 L92 34 Z" fill="none" stroke="#01a5c6" stroke-width="1.5" opacity=".6"/><g fill="#c2b59b"><path d="M28 78 q30 -14 62 -8 l34 6 q10 2 8 9 q-2 6 -12 5 l-30 -4 q-28 -3 -52 4 q-12 3 -14 -3 q-1 -6 4 -9 Z"/><circle cx="24" cy="76" r="8"/><path d="M96 84 l26 14 q4 3 1 6 q-3 4 -8 1 l-24 -13 Z"/><path d="M60 92 l-8 22 q-1 5 3 6 q4 1 6 -3 l8 -21 Z"/><path d="M118 76 l22 -8 q6 -2 7 3 q1 5 -4 7 l-22 7 Z"/></g></svg>
+</div>
+<h1>SEA ISRAEL</h1>
+<div class="hebTitle">שביל ישראל בים</div>
+<div style="color:#c2b59b;font-weight:800;margin-top:4px">ע״ש גיא עידן ועידו בן צבי</div>
+<div class="tagline">שני ימים. מסע אחד. ישראל אחת.</div>
+<span class="badge">⚓ מראש הנקרה ועד אילת • 32 אתרים • שביל הים בצלילה</span>
+<p>הסירה יוצאת מהנקרות של ראש הנקרה ומפליגה דרומה לאורך חופי הים התיכון — ועוצרת בכל אתר צלילה, עד שונית האלמוגים של אילת. לחצו על תחנה במסע או על כרטיס אתר כדי לראות מפת הגעה ואת המסלול הימי מתחת למים, מרגע הירידה למים ועד היציאה.</p>
 </header>
 
 <section class="dedication" aria-label="איך נולד הרעיון">
@@ -128,6 +169,38 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--se
   <p><span class="names">רס״ב (מיל׳) גיא עידן ז״ל</span>, בן 51, רבש״ץ הקיבוץ ולוחם במילואים, נפל בקרב בדרום לבנון. ולמחרת, באוקטובר 2024, נפל בקרב בג׳באליה שבעזה <span class="names">סמל עידו בן צבי ז״ל</span>, בן 21, לוחם שריון וצוער בקורס מפקדי טנקים. שתי ההודעות הקשות הגיעו אל הקיבוץ הקטן בתוך יממה אחת.</p>
   <p>השביל שלאורך הים — ושביל הצלילה הזה, שנבנה ברוחם — הוא דרך ההנצחה: דרך הים שהם אהבו, מאתר לאתר, מצפון ועד דרום.</p>
   <div class="blessing">לזכרם של גיא עידן ועידו בן צבי ז״ל — יהי זכרם ברוך.</div>
+ </div>
+</section>
+
+<section class="secWrap" aria-label="החזון">
+ <div class="secHead"><span class="secNum">01</span><h2>החזון</h2></div>
+ <div class="secCard">
+  <p>שביל ישראל בים הוא מסע ימי רצוף מראש הנקרה ועד אילת, המחבר בין אתרי הצלילה של ישראל לשביל תת-ימי אחד, מסומן ומתמשך. מהנקרות של הגליל המערבי, דרך נמלים עתיקים, טבועות וריפי כורכר לאורך הים התיכון — ועד שונית האלמוגים הצפונית בעולם בים סוף.</p>
+  <p>הים כאן הוא לא רק יעד צלילה: הוא מקום של חיבור — בין צפון לדרום, בין אנשים וקהילות, בין עבר להווה — מקום של זיכרון ושל גילוי. המיזם הופך את זכרם של גיא עידן ועידו בן צבי למשהו חי ונושם: שביל שצוללים אותו, אתר אחר אתר, וכל צלילה בו היא גם מעשה של הנצחה.</p>
+  <h3 style="margin:16px 0 4px;font-style:italic">מטרות המיזם</h3>
+  <div class="goals">
+   <div class="goal"><b>1. שביל ימי רצוף</b>ליצור שביל ים ישראלי רצוף ומסומן, מראש הנקרה ועד אילת.</div>
+   <div class="goal"><b>2. חשיפת העושר הימי</b>לחשוף את העושר הימי של ישראל — ריפים, טבועות, שוניות ומורשת תת-ימית.</div>
+   <div class="goal"><b>3. מודעות ואחריות סביבתית</b>לקדם מודעות לשמירת הים ואחריות סביבתית בקרב צוללים והציבור.</div>
+   <div class="goal"><b>4. חיבור בין אנשים</b>לחבר בין אנשים, קהילות ומועדוני צלילה לאורך כל החוף.</div>
+   <div class="goal"><b>5. ספורט ואתגר</b>לעודד ספורט, אתגר והישג אישי — מסלול לכל רמת הסמכה.</div>
+   <div class="goal"><b>6. חוויה משותפת והנצחה</b>ליצור חוויה משותפת של הנצחה, המוקדשת לגיא עידן ועידו בן צבי.</div>
+   <div class="goal"><b>7. מורשת ימית ישראלית</b>לבנות מורשת ימית ישראלית שתישמר לדורות הבאים.</div>
+  </div>
+ </div>
+</section>
+
+<section class="secWrap" aria-label="המסלול">
+ <div class="secHead"><span class="secNum">02</span><h2>המסלול</h2></div>
+ <div class="secCard">
+  <p>המסלול עובר בכל 32 אתרי הצלילה של השביל, מצפון לדרום: אתרי הים התיכון מראש הנקרה ועד אשקלון, ואתרי אילת וים סוף. לכל אתר מסומן רצועת העומק שלו לפי הסקאלה הבאה — פתחו כל אתר במפה או ברשימה שלמטה כדי לראות את מפת הים, המסלול התת-ימי, ההיסטוריה ומפת ההגעה שלו.</p>
+  <div class="depthScale" aria-label="מקרא רצועות עומק">
+   <div style="background:#01a5c6">0–10 מ'<br><small>רדוד</small></div>
+   <div style="background:#035ea6">10–20 מ'<br><small>בינוני</small></div>
+   <div style="background:#092b49">20–30 מ'<br><small>עמוק</small></div>
+   <div style="background:#f26921">30+ מ'<br><small>למנוסים בלבד</small></div>
+  </div>
+  <p style="margin:6px 0 0;color:var(--muted);font-size:14.5px">שימו לב: נקודות הצלילה, הקואורדינטות ופרטי כל אתר טעונים אימות מול מועדון הצלילה המקומי לפני היציאה למים — בדיוק כפי שמצוין במסמך השביל עצמו.</p>
  </div>
 </section>
 
@@ -148,6 +221,83 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--se
 <aside class="journey"><h2>🗺️ מסע הסירה</h2><p style="color:var(--muted);margin:0;line-height:1.5">מצפון לדרום — הים התיכון, ואז הקפיצה לאילת וים סוף.</p><div class="trackLine" id="trackLine"></div></aside>
 <section><div class="cards" id="cards"></div><p id="count" style="color:var(--muted);padding:10px 2px"></p><p style="color:var(--muted);font-size:12px;padding:0 2px">מקור נתוני אתרי אילת: מרכז הצלילה מנטה ישרוטל</p></section>
 </main>
+
+<section class="secWrap" aria-label="מועדוני צלילה">
+ <div class="secHead"><span class="secNum">03</span><h2>מועדוני צלילה</h2></div>
+ <p style="line-height:1.7;margin:0 0 14px">מועדוני הצלילה לאורך השביל, לפי אזורים — מהם יוצאים לאתרי השביל שבכל אזור:</p>
+ <div class="clubs">
+  <div class="club"><h3>צפון</h3><ul><li>פוצ'יני — נהריה</li><li>אינדיגו — שבי ציון</li><li>סטלה מאריס / הנדסה ימית — חיפה</li><li>נאוטילוס — קריית אתא</li><li>צוללי שמרת</li><li>DIVEIN — קיבוץ אילון</li></ul></div>
+  <div class="club"><h3>מרכז והשרון</h3><ul><li>אקווטיקה</li><li>I SEE SEA</li><li>מועדון הצלילה קיסריה</li><li>מכמורת — ים-לי / מעגן מיכאל</li><li>ריף הרצליה</li><li>אתגרים — תל אביב (צלילה לאנשים עם צרכים מיוחדים)</li><li>בת ים</li></ul></div>
+  <div class="club"><h3>דרום</h3><ul><li>צוללי אשדוד</li><li>צוללי מרינה אשקלון</li><li>Divecenter באר שבע</li></ul></div>
+  <div class="club"><h3>אילת</h3><ul><li>מנטה ישרוטל</li><li>אקווה ספורט</li><li>דולפין ריף</li><li>אקווה סטאר</li><li>דיפ סיאם</li><li>סיגלה</li><li>סנובה</li><li>המכון הבין-אוניברסיטאי (IUI)</li></ul></div>
+ </div>
+</section>
+
+<section class="secWrap" aria-label="מסע אישי">
+ <div class="secHead"><span class="secNum">04</span><h2>מסע אישי</h2></div>
+ <div class="secCard">
+  <p>לפני שהשביל ייפתח לכולם, יוצא מחבר המסמך למסע הראשון — לבדו. הוא יצלול את השביל כולו, אתר אחר אתר, ויקדיש כל רגע וכל צלילה לזכרם של גיא ועידו. בכל אתר יישא עמו לוחית הנצחה מעוצבת, שתלווה את המסע מצפון ועד דרום.</p>
+  <p>רק אחר כך ייפתח השביל לקהל הצוללים — כדי שכל משתתף יוכל לצאת למסע שהוא הרבה יותר מצלילה: מסע של חיבור, של אהבת הארץ דרך הים, של מפגש עם אנשים לאורך הדרך — ושל זיכרון שנשאר חי.</p>
+ </div>
+</section>
+
+<section class="secWrap" aria-label="גיא ועידו">
+ <div class="secHead"><span class="secNum">05</span><h2>גיא ועידו</h2></div>
+ <div class="bioGrid">
+  <article class="bio">
+   <h3>גיא עידן</h3><div class="yrs">1973–2024 • בן 51 בנופלו</div>
+   <p>גיא נולד ב-1973 וגדל בקיבוץ שמרת שבגליל המערבי. הוא שירת ביחידה קרבית ביהודה ושומרון, חזר לקיבוץ ונטל על עצמו את תפקיד רבש״ץ הקיבוץ — שומר הבית של שמרת. במקביל עבד בייעוץ ביטחוני ובמפעל ״נטעם״ לייצור נשק. גיא היה בעל מסור לשרונה ואב אוהב לליבי ולאבישג, ואיש של חברים — אדם שכולם ידעו שאפשר לסמוך עליו.</p>
+   <p>כחייל מילואים לחם בגדוד 89 של חטיבה 8, ״הזקן״. ב-24 באוקטובר 2024 נפל בקרב בדרום לבנון, בן 51.</p>
+  </article>
+  <article class="bio">
+   <h3>עידו בן צבי</h3><div class="yrs">2003–2024 • בן 21 בנופלו</div>
+   <p>עידו נולד ב-2003, בן בכור לשרון ולאמיר, אח לנעמה ולאורי. המשפחה חיה שנים באוקראינה וחזרה לישראל ב-2013, לקיבוץ שמרת. עידו היה פעיל בתנועת השומר הצעיר, מדריך ומוביל צעירים. את שנת השירות שלו עשה במצפה ניצנה — שם הכיר את שירי. בדצמבר 2023 התגייס לחיל השריון, התקדם והגיע לקורס מפקדי טנקים.</p>
+   <p>ב-25 באוקטובר 2024, יום אחרי נפילתו של גיא, נפל עידו בקרב בג'באליה שבעזה, עם מפקדו ברק ישראל סגן ועם הלל אליהו עובדיה. ליד מיטתו בקורס נמצא פתק שכתב לעצמו:</p>
+   <blockquote>״להיות טוב יותר בתור בן אדם, מכל הבנוי״</blockquote>
+  </article>
+ </div>
+ <p style="text-align:center;font-size:20px;font-weight:900;margin:18px 0 4px">יהי זכרם ברוך</p>
+</section>
+
+<section class="secWrap" aria-label="מיתוג">
+ <div class="secHead"><span class="secNum">06</span><h2>מיתוג</h2></div>
+ <div class="secCard">
+  <p>הלוגו של SEA ISRAEL בנוי משלושה סמלים מרכזיים:</p>
+  <div class="goals">
+   <div class="goal"><b>צולל בתנועה</b>הספורט, האתגר — והאדם שבמרכז המסע.</div>
+   <div class="goal"><b>מפת ישראל</b>המסע מצפון ועד דרום, משני הימים של הארץ.</div>
+   <div class="goal"><b>שורשים וזהות מקומית</b>החיבור למקום, לקהילה ולארץ.</div>
+  </div>
+  <p style="margin-top:14px">צבע הטורקיז מייצג את הים — את עומקו ואת חיוניותו; צבע החול מחבר אל החוף, אל נקודת הכניסה והיציאה של כל צלילה. ומעל הכול עומדת ההבטחה של השביל:</p>
+  <p style="font-size:22px;font-weight:900;font-style:italic;color:var(--mid)">״שני ימים. מסע אחד. ישראל אחת.״</p>
+  <div class="swatches" aria-label="פלטת הצבעים של המותג">
+   <div class="swatch"><i style="background:#092b49"></i>כחול עמוק<br>#092b49</div>
+   <div class="swatch"><i style="background:#035ea6"></i>כחול ים<br>#035ea6</div>
+   <div class="swatch"><i style="background:#01a5c6"></i>טורקיז<br>#01a5c6</div>
+   <div class="swatch"><i style="background:#9cdaeb"></i>תכלת<br>#9cdaeb</div>
+   <div class="swatch"><i style="background:#c2b59b"></i>חול / זהב<br>#c2b59b</div>
+   <div class="swatch"><i style="background:#ffffff"></i>לבן<br>#ffffff</div>
+   <div class="swatch"><i style="background:#f26921"></i>כתום מבטא<br>#f26921</div>
+  </div>
+ </div>
+</section>
+
+<section class="secWrap" aria-label="ערכת השביל" style="margin-bottom:36px">
+ <div class="secHead"><span class="secNum">07</span><h2>ערכת השביל</h2></div>
+ <div class="secCard">
+  <p>לכל צולל בשביל תלווה <b>ערכת שביל</b> — חוברת המסע של שביל ישראל בים, הכוללת:</p>
+  <ul style="margin:8px 0;padding-inline-start:22px;line-height:1.9">
+   <li>הסבר כללי על השביל ועל רעיון המסע</li>
+   <li>המסלול המלא, מראש הנקרה ועד אילת</li>
+   <li>הסבר ופרטים על כל אחד מאתרי הצלילה</li>
+   <li>נתונים טכניים — עומקים, היסטוריות של האתרים ונגישות</li>
+   <li><b>יומן צלילה (לוגבוק)</b> עם מקום לתעד חוויות מכל צלילה וצלילה</li>
+   <li>גרסה דיגיטלית של מסמך השביל</li>
+  </ul>
+  <p style="margin-bottom:0">לצד הערכה, מלווה את השביל קו אביזרים ממותגים ברוח SEA ISRAEL:</p>
+  <div class="merch"><span>🧴 בקבוק</span><span>🧢 כובע</span><span>👕 חולצה</span><span>🎒 תיק יבש</span><span>☕ ספל</span><span>🤿 מסכת צלילה</span><span>🏖️ מגבת</span></div>
+ </div>
+</section>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 
@@ -254,7 +404,7 @@ function render(){
  var list=filtered(); renderMap(list);
  document.getElementById('count').textContent="מוצגים "+list.length+" מתוך "+SITES.length+" אתרים";
  document.getElementById('trackLine').innerHTML=list.map(function(s){return '<button class="stop '+(s.id===activeId?'active':'')+'" onclick="openSite('+s.id+')"><span class="dot"></span><span><b>'+s.name+'</b><br><small style="color:var(--muted)">'+s.area+' • '+s.depthLabel+'</small></span></button>'}).join('');
- document.getElementById('cards').innerHTML=list.map(function(s){return '<button class="card" onclick="openSite('+s.id+')"><div class="cardTop" style="background:linear-gradient(135deg,'+s.color+',#062b4a)"><small>תחנה '+s.id+' • '+s.area+'</small><h3>'+s.name+'</h3></div><div class="cardBody"><div style="line-height:1.6">'+s.hl+'</div><div class="meta"><span class="pill">🌊 '+s.depthLabel+'</span><span class="pill">'+s.entry+'</span>'+s.tracks.map(function(t){return '<span class="pill">'+trackNames[t]+'</span>'}).join('')+'</div><div style="margin-top:10px;font-weight:900;color:var(--sea)">למפת הגעה + המסלול הימי ←</div></div></button>'}).join('');
+ document.getElementById('cards').innerHTML=list.map(function(s){return '<button class="card" onclick="openSite('+s.id+')"><div class="cardTop" style="background:linear-gradient(135deg,'+s.color+',#092b49)"><small>תחנה '+s.id+' • '+s.area+'</small><h3>'+s.name+'</h3></div><div class="cardBody"><div style="line-height:1.6">'+s.hl+'</div><div class="meta"><span class="pill">🌊 '+s.depthLabel+'</span><span class="pill">'+s.entry+'</span>'+s.tracks.map(function(t){return '<span class="pill">'+trackNames[t]+'</span>'}).join('')+'</div><div style="margin-top:10px;font-weight:900;color:var(--sea)">למפת הגעה + המסלול הימי ←</div></div></button>'}).join('');
 }
 var SEA={
 1:{feat:'grotto',label:'נקרות ומערות הגיר',marks:[3,5,7,9]},
@@ -293,7 +443,7 @@ var SEA={
 function featSVG(kind,x,y,label){
  var g='',i;
  if(kind==='wreck'){
-  g='<g transform="translate('+x+','+y+') rotate(-16)"><path d="M-60,0 L-40,-14 L40,-14 L60,0 L40,14 L-40,14 Z" fill="rgba(6,43,74,.16)" stroke="#062b4a" stroke-width="3"/><line x1="-6" y1="-14" x2="-6" y2="-32" stroke="#062b4a" stroke-width="3"/><rect x="-30" y="-26" width="20" height="12" fill="none" stroke="#062b4a" stroke-width="2.5"/></g>';
+  g='<g transform="translate('+x+','+y+') rotate(-16)"><path d="M-60,0 L-40,-14 L40,-14 L60,0 L40,14 L-40,14 Z" fill="rgba(6,43,74,.16)" stroke="#092b49" stroke-width="3"/><line x1="-6" y1="-14" x2="-6" y2="-32" stroke="#092b49" stroke-width="3"/><rect x="-30" y="-26" width="20" height="12" fill="none" stroke="#092b49" stroke-width="2.5"/></g>';
  } else if(kind==='canyon'){
   g='<path d="M'+(x-78)+','+(y-36)+' q26,16 52,6 q26,-10 52,8" fill="none" stroke="#075985" stroke-width="8" stroke-linecap="round" opacity=".5"/><path d="M'+(x-78)+','+(y+36)+' q26,-16 52,-6 q26,10 52,-8" fill="none" stroke="#075985" stroke-width="8" stroke-linecap="round" opacity=".5"/>';
  } else if(kind==='cave'||kind==='grotto'){
@@ -314,7 +464,7 @@ function featSVG(kind,x,y,label){
   var offs=[[-40,-6,20],[-8,10,26],[28,-10,18],[52,12,14],[-58,14,13]];
   for(i=0;i<offs.length;i++){ g+='<ellipse cx="'+(x+offs[i][0])+'" cy="'+(y+offs[i][1])+'" rx="'+offs[i][2]+'" ry="'+Math.round(offs[i][2]*0.62)+'" fill="'+cols[i]+'" opacity=".8"/>'; }
  }
- g+='<text x="'+x+'" y="'+(y+58)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#062b4a" style="paint-order:stroke;stroke:#eaf6ff;stroke-width:4">'+label+'</text>';
+ g+='<text x="'+x+'" y="'+(y+58)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#092b49" style="paint-order:stroke;stroke:#eaf6ff;stroke-width:4">'+label+'</text>';
  return g;
 }
 function seaMap(s){
@@ -328,7 +478,7 @@ function seaMap(s){
  var top='';
  if(sea.boat){ top='<text x="'+first.x+'" y="44" font-size="30" text-anchor="middle">⛵</text><line x1="'+first.x+'" y1="54" x2="'+first.x+'" y2="'+(first.y-8)+'" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="4 4"/><text x="'+(first.x+12)+'" y="68" font-size="14" font-weight="700" fill="#ffffff">ירידה מהסירה על חבל האתר</text>'; }
  else { top='<path d="M0,0 L640,0 L640,30 C520,52 380,40 250,56 C150,68 70,62 0,50 Z" fill="#f4d47c"/><text x="622" y="24" text-anchor="end" font-size="15" font-weight="800" fill="#92600a">🏖️ החוף — כאן נכנסים למים</text><path d="M'+first.x+','+(first.y-48)+' L'+first.x+','+(first.y-16)+'" stroke="#16a34a" stroke-width="4"/><path d="M'+(first.x-7)+','+(first.y-24)+' L'+first.x+','+(first.y-12)+' L'+(first.x+7)+','+(first.y-24)+'" fill="none" stroke="#16a34a" stroke-width="4"/>'; }
- var wp=''; pts.forEach(function(p){ wp+='<circle cx="'+p.x+'" cy="'+p.y+'" r="5.5" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/><text x="'+p.x+'" y="'+(p.y-12)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#062b4a" style="paint-order:stroke;stroke:#eaf6ff;stroke-width:4">'+p.d+' מ\'</text>'; });
+ var wp=''; pts.forEach(function(p){ wp+='<circle cx="'+p.x+'" cy="'+p.y+'" r="5.5" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/><text x="'+p.x+'" y="'+(p.y-12)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#092b49" style="paint-order:stroke;stroke:#eaf6ff;stroke-width:4">'+p.d+' מ\'</text>'; });
  var credit= s.id>=20 ? '<div style="font-size:12px;color:var(--muted);margin-top:6px">מקור נתוני אתרי אילת: מרכז הצלילה מנטה ישרוטל • המפה סכמטית ומקורית, לצורכי תכנון בלבד</div>' : '<div style="font-size:12px;color:var(--muted);margin-top:6px">מפה סכמטית מקורית לצורכי תכנון — אינה מפת ניווט מדויקת; ודאו תנאים ומסלול עם מועדון מקומי</div>';
  return '<div class="seaMapWrap" role="button" tabindex="0" title="לחצו להפעלת סרטון הדמיה של הצלילה" onclick="openSim('+s.id+')" onkeydown="if(event.keyCode===13){event.preventDefault();openSim('+s.id+')}"><svg class="seaMap" viewBox="0 0 640 360" role="img" aria-label="מפת מסלול סכמטית של האתר מתחת למים"><defs><linearGradient id="sg'+s.id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#075985"/></linearGradient></defs><rect width="640" height="360" fill="url(#sg'+s.id+')"/>'+deco+top+'<polyline points="'+ret+'" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-dasharray="3 7" opacity=".8"/><polyline points="'+line+'" fill="none" stroke="#082f49" stroke-width="3.5" stroke-dasharray="0.5 8" stroke-linecap="round"/>'+featSVG(sea.feat, Math.min(last.x+16,540), Math.min(last.y+8,268), sea.label)+wp+'<text x="14" y="348" font-size="13" font-weight="700" fill="#e0f2fe">• • • מסלול הלוך &nbsp;&nbsp; - - - מסלול חזרה רדוד יותר</text></svg><div class="simHint"><span class="simPlayIcon">▶</span> לחצו להפעלת סרטון הדמיה</div></div>'+credit;
 }
@@ -338,7 +488,7 @@ function openSite(id){
  var osm="https://www.openstreetmap.org/export/embed.html?bbox="+bbox+"&layer=mapnik&marker="+s.lat+","+s.lng;
  var gmaps="https://www.google.com/maps/search/?api=1&query="+s.lat+","+s.lng;
  var steps=s.route.map(function(r){return '<li>'+r+'</li>'}).join('');
- document.getElementById('sheet').innerHTML='<div class="sheetHead" style="background:linear-gradient(135deg,'+s.color+',#062b4a)"><button class="closeBtn" onclick="closeModal()">✕ סגירה</button><small>תחנה '+s.id+' מתוך '+SITES.length+' • '+s.area+'</small><h2 style="margin:6px 0;font-size:32px">'+s.name+'</h2><div>'+s.hl+'</div></div><div class="sheetBody">'
+ document.getElementById('sheet').innerHTML='<div class="sheetHead" style="background:linear-gradient(135deg,'+s.color+',#092b49)"><button class="closeBtn" onclick="closeModal()">✕ סגירה</button><small>תחנה '+s.id+' מתוך '+SITES.length+' • '+s.area+'</small><h2 style="margin:6px 0;font-size:32px">'+s.name+'</h2><div>'+s.hl+'</div></div><div class="sheetBody">'
  +'<div class="grid"><div class="kv"><b>עומק מרבי</b><span>'+s.depthLabel+'</span></div><div class="kv"><b>סוג כניסה</b><span style="font-size:14px">'+s.entry+'</span></div><div class="kv"><b>מסלולים מתאימים</b><span style="font-size:13px">'+s.tracks.map(function(t){return trackNames[t]}).join(' • ')+'</span></div><div class="kv"><b>עונתיות / הערות</b><span style="font-size:13px">'+s.season+'</span></div></div>'
  +histHTML(s)
  +'<h3>🗺️ מפת המסלול בים — מבט מלמעלה על האתר</h3>'+seaMap(s)
@@ -381,13 +531,13 @@ function buildSim(s){
  +'<circle cx="'+last.x+'" cy="'+(last.y+8)+'" r="88" fill="#7dd3fc" opacity=".16"/>'
  + featSVG(sea.feat, Math.max(last.x-4,88), Math.min(last.y+14,312), sea.label)
  + wps
- +'<g id="simTag" opacity="0"><rect id="simTagBg" rx="9" fill="#062b4a"/><text id="simTagTx" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff"></text></g>'
+ +'<g id="simTag" opacity="0"><rect id="simTagBg" rx="9" fill="#092b49"/><text id="simTagTx" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff"></text></g>'
  +'<g id="simDiver"><g id="simDiverFlip"><g id="simBubbles">'+bubbles+'</g>'
  +'<rect x="-8" y="-12.5" width="19" height="6.5" rx="3.2" fill="#facc15" stroke="#a16207" stroke-width="1"/>'
  +'<path d="M-23,-1.5 L14,-1.5 L18,3 L-19,4.5 Z" fill="#10222f"/>'
  +'<circle cx="-27" cy="0" r="6.5" fill="#10222f"/><rect x="-34" y="-3" width="10" height="5.5" rx="2.4" fill="#7dd3fc"/>'
  +'<path d="M7,3 L20,8 L13,11 L3,5 Z" fill="#10222f"/>'
- +'<g id="simFin"><path d="M19,6 L37,13 L38,5 L21,1.5 Z" fill="#ff6b35"/></g>'
+ +'<g id="simFin"><path d="M19,6 L37,13 L38,5 L21,1.5 Z" fill="#f26921"/></g>'
  +'<path d="M6,-3.5 L19,-9 L16,-3.5 L6,-0.5 Z" fill="#10222f"/>'
  +'</g></g></svg>';
  document.getElementById('simScene').innerHTML=svg;
@@ -425,7 +575,7 @@ function simRender(){
  document.getElementById('simFin').setAttribute('transform','rotate('+(Math.sin(SIM.t*7)*17).toFixed(1)+' 19 5)');
  var bubs=document.querySelectorAll('.simBub');
  for(var i=0;i<bubs.length;i++){ var rise=(SIM.t*20+i*19)%52; bubs[i].setAttribute('cy',(-8-rise).toFixed(1)); bubs[i].setAttribute('cx',(-31-(i%3)*6+Math.sin(SIM.t*2+i*1.7)*2).toFixed(1)); bubs[i].setAttribute('opacity',(0.75*(1-rise/56)).toFixed(2)); }
- for(var w=0;w<SIM.nWp;w++){ var el=document.getElementById('simWp'+w); if(el){ var act=(target.wp===w&&pos.p>0.45); el.setAttribute('fill',act?'#ff6b35':'#ffffff'); el.setAttribute('r',act?'8.5':'6'); } }
+ for(var w=0;w<SIM.nWp;w++){ var el=document.getElementById('simWp'+w); if(el){ var act=(target.wp===w&&pos.p>0.45); el.setAttribute('fill',act?'#f26921':'#ffffff'); el.setAttribute('r',act?'8.5':'6'); } }
  var tag=document.getElementById('simTag'), tx=document.getElementById('simTagTx'), bg=document.getElementById('simTagBg');
  if(pos.p>0.5||SIM.t>=SIM.total){ tx.textContent=target.label; var tw=tx.getComputedTextLength()+22; bg.setAttribute('x',-tw/2); bg.setAttribute('y',-14); bg.setAttribute('width',tw); bg.setAttribute('height',25); tx.setAttribute('y',4); tag.setAttribute('transform','translate('+Math.min(566,Math.max(74,pos.x))+','+Math.max(96,pos.y-38)+')'); tag.setAttribute('opacity','1'); }
  else tag.setAttribute('opacity','0');
@@ -452,7 +602,7 @@ function openSim(id){
  SIM.site=s; SIM.t=0; SIM.flip=1; SIM.playing=false; cancelAnimationFrame(SIM.raf);
  buildSim(s);
  var sea=SEA[s.id]||{feat:'reef',label:'האתר',boat:false};
- document.getElementById('simHead').style.background='linear-gradient(135deg,'+s.color+',#062b4a)';
+ document.getElementById('simHead').style.background='linear-gradient(135deg,'+s.color+',#092b49)';
  document.getElementById('simKicker').textContent='תחנה '+s.id+' מתוך '+SITES.length+' • '+s.area+' • עומק מרבי '+s.depthLabel;
  document.getElementById('simTitle').textContent='🎬 סרטון הדמיה — '+s.name;
  document.getElementById('simSub').textContent=(sea.boat?'הצולל יורד מהסירה על חבל האתר':'הצולל נכנס למים מהחוף')+', שוחה לאורך מסלול האתר דרך תחנות העומק עד '+sea.label+', מסייר בו — וחוזר במסלול רדוד יותר, עם עצירת בטיחות ב-5 מ\' ויציאה בנקודת הכניסה.';
