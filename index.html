@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="preview-locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>try{if(sessionStorage.getItem('seaIsraelPreviewAuth')==='1'){document.documentElement.classList.remove('preview-locked')}}catch(e){}</script>
 <link rel="icon" href="data:,">
 <title>SEA ISRAEL — שביל ישראל בים | שביל הים בצלילה</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -146,9 +147,61 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--se
 .dedicationCard .names{font-weight:800}
 .dedicationCard .blessing{margin-top:16px;font-size:18px;font-weight:900;color:#6d4c0d}
 @media(prefers-color-scheme:dark){.dedicationCard .blessing{color:#e5c877}}
+
+/* Preview gate */
+html.preview-locked{overflow:hidden}
+html.preview-locked body{overflow:hidden}
+html.preview-locked body>*:not(#previewGate):not(script){visibility:hidden!important}
+#previewGate{display:none}
+html.preview-locked #previewGate{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,#092b49 0%,#035ea6 55%,#01a5c6 135%);color:#fff}
+.previewCard{width:min(420px,100%);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:28px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center}
+.previewCard h1{font-family:'Oswald','Heebo',sans-serif;font-style:italic;font-size:36px;line-height:1;margin:14px 0 8px;letter-spacing:1px}
+.previewCard p{color:var(--muted);line-height:1.65;margin:0}
+.previewForm{text-align:right;margin-top:18px;display:grid;gap:12px}
+.previewForm label{font-weight:800;display:grid;gap:6px}
+.previewForm input{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:transparent;color:var(--text);direction:ltr;text-align:left;min-height:48px}
+.previewForm input:focus{outline:3px solid rgba(1,165,198,.35);border-color:var(--sea)}
+.previewBtn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:900;cursor:pointer;min-height:48px}
+.previewBtn:disabled{opacity:.6;cursor:wait}
+.previewError{min-height:1.4em;color:#c0392b;font-weight:700;text-align:center}
+@media(prefers-color-scheme:dark){.previewError{color:#ff9d8a}}
+#previewLogout{display:none;position:fixed;inset-inline-end:14px;bottom:14px;z-index:9998;background:#092b49;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(9,43,73,.35)}
+html:not(.preview-locked) #previewLogout{display:block}
 </style>
 </head>
 <body>
+<div id="previewGate" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+ <div class="previewCard">
+  <span class="badge">תצוגה מקדימה</span>
+  <h1 id="previewTitle">SEA ISRAEL</h1>
+  <p>האתר נמצא בתצוגה מקדימה. יש להזין שם משתמש וסיסמה כדי לצפות בו.</p>
+  <form class="previewForm" id="previewForm">
+   <label>שם משתמש<input id="previewUser" name="username" autocomplete="username" required dir="ltr"></label>
+   <label>סיסמה<input id="previewPass" name="password" type="password" autocomplete="current-password" required dir="ltr"></label>
+   <div class="previewError" id="previewError" aria-live="polite"></div>
+   <button class="previewBtn" id="previewBtn" type="submit">כניסה לאתר</button>
+  </form>
+ </div>
+</div>
+<button id="previewLogout" type="button">יציאה מהתצוגה המקדימה</button>
+<script>
+(function(){
+ var KEY='seaIsraelPreviewAuth';
+ var EXPECTED_SHA256='af535f85b0866abd6e8dc4eed5a76202178e6ee66c1891fbb4786f11b4c52b01';
+ var EXPECTED_FALLBACK='882400397109022';
+ function isAuthed(){try{return sessionStorage.getItem(KEY)==='1'}catch(e){return false}}
+ function focusUser(){var u=document.getElementById('previewUser');if(u)setTimeout(function(){u.focus()},50)}
+ function unlock(){document.documentElement.classList.remove('preview-locked')}
+ function lock(){try{sessionStorage.removeItem(KEY)}catch(e){}document.documentElement.classList.add('preview-locked');window.scrollTo(0,0);focusUser()}
+ function cyrb53(str,seed){seed=seed||0;var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return String(4294967296*(2097151&h2)+(h1>>>0))}
+ function sha256(str){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')})}
+ function check(user,pass){var value=user.trim().toLowerCase()+':'+pass;if(window.crypto&&crypto.subtle&&window.TextEncoder){return sha256(value).then(function(h){return h===EXPECTED_SHA256}).catch(function(){return cyrb53(value)===EXPECTED_FALLBACK})}return Promise.resolve(cyrb53(value)===EXPECTED_FALLBACK)}
+ var form=document.getElementById('previewForm');
+ if(form){form.addEventListener('submit',function(e){e.preventDefault();var btn=document.getElementById('previewBtn');var err=document.getElementById('previewError');var user=document.getElementById('previewUser').value;var pass=document.getElementById('previewPass').value;btn.disabled=true;err.textContent='';check(user,pass).then(function(ok){btn.disabled=false;if(ok){try{sessionStorage.setItem(KEY,'1')}catch(e2){}document.getElementById('previewPass').value='';unlock()}else{err.textContent='שם המשתמש או הסיסמה שגויים. נסו שוב.';document.getElementById('previewPass').value='';document.getElementById('previewPass').focus()}}).catch(function(){btn.disabled=false;err.textContent='שם המשתמש או הסיסמה שגויים. נסו שוב.'})})}
+ var out=document.getElementById('previewLogout');if(out)out.addEventListener('click',lock);
+ if(isAuthed())unlock();else focusUser();
+})();
+</script>
 <header class="hero">
 <div class="logoRing" role="img" aria-label="לוגו SEA ISRAEL — צולל זהוב מעל מפת ישראל">
 <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M118 12 L132 26 L130 52 L140 78 L134 108 L142 142 L128 182 L112 160 L104 122 L92 96 L84 62 L92 34 Z" fill="#9cdaeb" stroke="#ffffff" stroke-width="3"/><path d="M118 12 L132 26 L130 52 L140 78 L134 108 L142 142 L128 182 L112 160 L104 122 L92 96 L84 62 L92 34 Z" fill="none" stroke="#01a5c6" stroke-width="1.5" opacity=".6"/><g fill="#c2b59b"><path d="M28 78 q30 -14 62 -8 l34 6 q10 2 8 9 q-2 6 -12 5 l-30 -4 q-28 -3 -52 4 q-12 3 -14 -3 q-1 -6 4 -9 Z"/><circle cx="24" cy="76" r="8"/><path d="M96 84 l26 14 q4 3 1 6 q-3 4 -8 1 l-24 -13 Z"/><path d="M60 92 l-8 22 q-1 5 3 6 q4 1 6 -3 l8 -21 Z"/><path d="M118 76 l22 -8 q6 -2 7 3 q1 5 -4 7 l-22 7 Z"/></g></svg>
