@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>פרלמנט</title>
+  <meta name="description" content="שבעה חברים יושבים ליד שולחן אחד." />
+  <style>
+    :root {
+      --ink: #241a12;
+      --paper: #fff7e8;
+      --accent: #c96f2f;
+      --accent-2: #2f7d6d;
+      --card: rgba(255,255,255,.72);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(201,111,47,.22), transparent 32rem),
+        radial-gradient(circle at 85% 15%, rgba(47,125,109,.18), transparent 28rem),
+        linear-gradient(160deg, #fff7e8, #f3dfbd);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    main {
+      width: min(980px, 100%);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid rgba(36,26,18,.16);
+      border-radius: 999px;
+      background: var(--card);
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    h1 {
+      margin: 14px 0 6px;
+      font-size: clamp(56px, 12vw, 128px);
+      line-height: .95;
+      letter-spacing: -.04em;
+    }
+    .sub {
+      margin: 0 auto 22px;
+      max-width: 640px;
+      font-size: clamp(19px, 3vw, 28px);
+      line-height: 1.35;
+      color: rgba(36,26,18,.78);
+    }
+    .scene {
+      position: relative;
+      margin: 0 auto;
+      width: min(760px, 100%);
+      aspect-ratio: 1.25;
+      border-radius: 36px;
+      background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+      border: 1px solid rgba(36,26,18,.12);
+      box-shadow: 0 24px 70px rgba(87,55,20,.18);
+      overflow: hidden;
+    }
+    svg { width: 100%; height: 100%; display: block; }
+    .friend { cursor: pointer; transition: transform .2s ease, filter .2s ease; transform-origin: center; }
+    .friend:hover, .friend.active { filter: drop-shadow(0 10px 14px rgba(36,26,18,.25)); }
+    .quote {
+      margin: 18px auto 0;
+      width: min(680px, 100%);
+      min-height: 58px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid rgba(36,26,18,.12);
+      font-size: 20px;
+      font-weight: 650;
+    }
+    footer { margin-top: 16px; color: rgba(36,26,18,.62); font-size: 14px; }
+    @media (max-width: 560px) { .scene { aspect-ratio: .95; border-radius: 26px; } .quote { font-size: 17px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">הישיבה פתוחה</div>
+    <h1>פרלמנט</h1>
+    <p class="sub">שבעה חברים. שולחן אחד. כל ההחלטות החשובות באמת.</p>
+
+    <section class="scene" aria-label="שבעה חברים יושבים סביב שולחן">
+      <svg viewBox="0 0 800 640" role="img" aria-labelledby="title desc">
+        <title id="title">שבעה חברים סביב שולחן</title>
+        <desc id="desc">איור של שבעה חברים יושבים סביב שולחן עגול עם כוסות קפה.</desc>
+        <defs>
+          <radialGradient id="table" cx="50%" cy="45%" r="65%">
+            <stop offset="0%" stop-color="#a86a35" />
+            <stop offset="100%" stop-color="#6f3f1d" />
+          </radialGradient>
+        </defs>
+        <rect width="800" height="640" fill="#fff3d6" />
+        <circle cx="400" cy="320" r="178" fill="url(#table)" />
+        <circle cx="400" cy="320" r="132" fill="#8a5327" opacity=".55" />
+        <g font-family="system-ui, Arial" font-size="24" font-weight="800" fill="#fff7e8" text-anchor="middle">
+          <text x="400" y="312">השולחן</text>
+          <text x="400" y="344" font-size="17" opacity=".85">של הפרלמנט</text>
+        </g>
+        <g fill="#fff" stroke="#241a12" stroke-width="3">
+          <circle cx="330" cy="270" r="17" /><circle cx="470" cy="270" r="17" />
+          <circle cx="300" cy="360" r="17" /><circle cx="500" cy="360" r="17" />
+          <circle cx="400" cy="390" r="17" />
+        </g>
+        <g id="friends"></g>
+      </svg>
+    </section>
+
+    <div class="quote" id="quote">לחצו על חבר כדי לשמוע את עמדת הפרלמנט.</div>
+    <footer>נבנה בשביל החברים שיושבים עכשיו סביב השולחן.</footer>
+  </main>
+
+  <script>
+    const quotes = [
+      "מי מזמין עוד סיבוב?",
+      "סגור. עוברים לנושא הבא.",
+      "רגע, יש לי רעיון גאוני.",
+      "הפרלמנט מאשר פה אחד: עוד קפה.",
+      "אני רק אומר, אבל אני צודק.",
+      "תכתבו את זה בפרוטוקול.",
+      "ההחלטה התקבלה. עכשיו אוכלים."
+    ];
+    const colors = ["#c96f2f", "#2f7d6d", "#7a5aa6", "#b84a5a", "#3f6fb5", "#8a7a2e", "#44403c"];
+    const positions = [
+      [400, 92], [565, 150], [650, 320], [565, 490], [400, 548], [235, 490], [150, 320]
+    ];
+    const g = document.getElementById('friends');
+    const quote = document.getElementById('quote');
+    positions.forEach(([x, y], i) => {
+      const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      group.setAttribute('class', 'friend');
+      group.setAttribute('tabindex', '0');
+      group.setAttribute('role', 'button');
+      group.setAttribute('aria-label', 'חבר ' + (i + 1));
+      group.innerHTML = `
+        <circle cx="${x}" cy="${y - 28}" r="27" fill="#f2c29b" stroke="#241a12" stroke-width="4" />
+        <path d="M ${x - 42} ${y + 52} Q ${x} ${y - 2} ${x + 42} ${y + 52} Z" fill="${colors[i]}" stroke="#241a12" stroke-width="4" />
+        <circle cx="${x - 9}" cy="${y - 32}" r="3.5" fill="#241a12" />
+        <circle cx="${x + 9}" cy="${y - 32}" r="3.5" fill="#241a12" />
+        <path d="M ${x - 10} ${y - 16} Q ${x} ${y - 8} ${x + 10} ${y - 16}" fill="none" stroke="#241a12" stroke-width="3" stroke-linecap="round" />
+        <text x="${x}" y="${y + 82}" text-anchor="middle" font-size="17" font-weight="800" fill="#241a12">חבר ${i + 1}</text>`;
+      const say = () => {
+        document.querySelectorAll('.friend').forEach(f => f.classList.remove('active'));
+        group.classList.add('active');
+        quote.textContent = quotes[i];
+      };
+      group.addEventListener('click', say);
+      group.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(); } });
+      g.appendChild(group);
+    });
+  </script>
+</body>
+</html>
