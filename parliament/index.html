@@ -1,161 +1,63 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>פרלמנט</title>
-  <meta name="description" content="שבעה חברים יושבים ליד שולחן אחד." />
-  <style>
-    :root {
-      --ink: #241a12;
-      --paper: #fff7e8;
-      --accent: #c96f2f;
-      --accent-2: #2f7d6d;
-      --card: rgba(255,255,255,.72);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 20% 10%, rgba(201,111,47,.22), transparent 32rem),
-        radial-gradient(circle at 85% 15%, rgba(47,125,109,.18), transparent 28rem),
-        linear-gradient(160deg, #fff7e8, #f3dfbd);
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
-    main {
-      width: min(980px, 100%);
-      text-align: center;
-    }
-    .badge {
-      display: inline-block;
-      padding: 7px 14px;
-      border: 1px solid rgba(36,26,18,.16);
-      border-radius: 999px;
-      background: var(--card);
-      font-weight: 700;
-      letter-spacing: .02em;
-    }
-    h1 {
-      margin: 14px 0 6px;
-      font-size: clamp(56px, 12vw, 128px);
-      line-height: .95;
-      letter-spacing: -.04em;
-    }
-    .sub {
-      margin: 0 auto 22px;
-      max-width: 640px;
-      font-size: clamp(19px, 3vw, 28px);
-      line-height: 1.35;
-      color: rgba(36,26,18,.78);
-    }
-    .scene {
-      position: relative;
-      margin: 0 auto;
-      width: min(760px, 100%);
-      aspect-ratio: 1.25;
-      border-radius: 36px;
-      background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
-      border: 1px solid rgba(36,26,18,.12);
-      box-shadow: 0 24px 70px rgba(87,55,20,.18);
-      overflow: hidden;
-    }
-    svg { width: 100%; height: 100%; display: block; }
-    .friend { cursor: pointer; transition: transform .2s ease, filter .2s ease; transform-origin: center; }
-    .friend:hover, .friend.active { filter: drop-shadow(0 10px 14px rgba(36,26,18,.25)); }
-    .quote {
-      margin: 18px auto 0;
-      width: min(680px, 100%);
-      min-height: 58px;
-      padding: 14px 18px;
-      border-radius: 18px;
-      background: var(--card);
-      border: 1px solid rgba(36,26,18,.12);
-      font-size: 20px;
-      font-weight: 650;
-    }
-    footer { margin-top: 16px; color: rgba(36,26,18,.62); font-size: 14px; }
-    @media (max-width: 560px) { .scene { aspect-ratio: .95; border-radius: 26px; } .quote { font-size: 17px; } }
-  </style>
-</head>
-<body>
-  <main>
-    <div class="badge">הישיבה פתוחה</div>
-    <h1>פרלמנט</h1>
-    <p class="sub">שבעה חברים. שולחן אחד. כל ההחלטות החשובות באמת.</p>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הפרלמנט של יום חמישי 🔥</title>
+<meta name="description" content="כל יום חמישי בערב: חברים, על האש, שתייה וצחוקים. הישיבה פתוחה.">
+<meta property="og:title" content="הפרלמנט של יום חמישי 🔥">
+<meta property="og:description" content="חברים, על האש, שתייה וצחוקים. כל חמישי בערב.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#1a0f08,#3b1d0d 55%,#122b26);color:#fff7e8;min-height:100vh}
+main{width:min(980px,100%);margin:auto;padding:28px 18px 40px;text-align:center}
+.badge{display:inline-block;padding:7px 16px;border:1px solid #ffffff44;border-radius:999px;background:#ffffff18;font-weight:700}
+h1{font-size:clamp(52px,12vw,110px);margin:14px 0 4px;line-height:.95}
+.sub{font-size:clamp(19px,3vw,27px);opacity:.9;margin:0 auto 22px;max-width:660px;line-height:1.4}
+.card{background:#ffffff14;border:1px solid #ffffff2a;border-radius:24px;padding:20px;margin:16px 0;backdrop-filter:blur(4px)}
+.count{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.count div{background:#00000055;border-radius:16px;padding:12px 16px;min-width:78px}
+.count b{font-size:36px;display:block}.count span{opacity:.75;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;text-align:right}
+.grid .card{margin:0}.grid h3{margin:0 0 8px;font-size:21px}.grid p{margin:0;opacity:.88;line-height:1.5}
+button{background:#e07a2f;color:#fff;border:0;border-radius:999px;padding:13px 24px;font-size:18px;font-weight:800;cursor:pointer}
+button:active{transform:scale(.97)}
+#quote,#joke{min-height:30px;font-size:20px;font-weight:700;margin-top:14px}
+.friends{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:44px}
+.friends button{background:#ffffff18;font-size:40px;padding:10px 14px;border-radius:20px}
+footer{opacity:.65;margin-top:22px;font-size:14px}
+.vote button{margin:5px;background:#2f7d6d}
+</style></head><body><main>
+<div class="badge">🍖 הישיבה פתוחה · כל יום חמישי בערב</div>
+<h1>הפרלמנט</h1>
+<p class="sub">שבעה חברים. מנגל אחד. שתייה קרה. וכל ההחלטות החשובות באמת מתקבלות על בטן מלאה.</p>
 
-    <section class="scene" aria-label="שבעה חברים יושבים סביב שולחן">
-      <svg viewBox="0 0 800 640" role="img" aria-labelledby="title desc">
-        <title id="title">שבעה חברים סביב שולחן</title>
-        <desc id="desc">איור של שבעה חברים יושבים סביב שולחן עגול עם כוסות קפה.</desc>
-        <defs>
-          <radialGradient id="table" cx="50%" cy="45%" r="65%">
-            <stop offset="0%" stop-color="#a86a35" />
-            <stop offset="100%" stop-color="#6f3f1d" />
-          </radialGradient>
-        </defs>
-        <rect width="800" height="640" fill="#fff3d6" />
-        <circle cx="400" cy="320" r="178" fill="url(#table)" />
-        <circle cx="400" cy="320" r="132" fill="#8a5327" opacity=".55" />
-        <g font-family="system-ui, Arial" font-size="24" font-weight="800" fill="#fff7e8" text-anchor="middle">
-          <text x="400" y="312">השולחן</text>
-          <text x="400" y="344" font-size="17" opacity=".85">של הפרלמנט</text>
-        </g>
-        <g fill="#fff" stroke="#241a12" stroke-width="3">
-          <circle cx="330" cy="270" r="17" /><circle cx="470" cy="270" r="17" />
-          <circle cx="300" cy="360" r="17" /><circle cx="500" cy="360" r="17" />
-          <circle cx="400" cy="390" r="17" />
-        </g>
-        <g id="friends"></g>
-      </svg>
-    </section>
+<section class="card"><h2>⏳ כמה נשאר לפרלמנט הבא?</h2>
+<div class="count"><div><b id="d">–</b><span>ימים</span></div><div><b id="h">–</b><span>שעות</span></div><div><b id="m">–</b><span>דקות</span></div><div><b id="s">–</b><span>שניות</span></div></div>
+<p id="when" style="opacity:.85"></p></section>
 
-    <div class="quote" id="quote">לחצו על חבר כדי לשמוע את עמדת הפרלמנט.</div>
-    <footer>נבנה בשביל החברים שיושבים עכשיו סביב השולחן.</footer>
-  </main>
+<section class="card"><h2>👥 חברי הפרלמנט</h2>
+<div class="friends" id="friends"></div><div id="quote">לחצו על חבר כדי לשמוע את עמדתו הרשמית.</div></section>
 
-  <script>
-    const quotes = [
-      "מי מזמין עוד סיבוב?",
-      "סגור. עוברים לנושא הבא.",
-      "רגע, יש לי רעיון גאוני.",
-      "הפרלמנט מאשר פה אחד: עוד קפה.",
-      "אני רק אומר, אבל אני צודק.",
-      "תכתבו את זה בפרוטוקול.",
-      "ההחלטה התקבלה. עכשיו אוכלים."
-    ];
-    const colors = ["#c96f2f", "#2f7d6d", "#7a5aa6", "#b84a5a", "#3f6fb5", "#8a7a2e", "#44403c"];
-    const positions = [
-      [400, 92], [565, 150], [650, 320], [565, 490], [400, 548], [235, 490], [150, 320]
-    ];
-    const g = document.getElementById('friends');
-    const quote = document.getElementById('quote');
-    positions.forEach(([x, y], i) => {
-      const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      group.setAttribute('class', 'friend');
-      group.setAttribute('tabindex', '0');
-      group.setAttribute('role', 'button');
-      group.setAttribute('aria-label', 'חבר ' + (i + 1));
-      group.innerHTML = `
-        <circle cx="${x}" cy="${y - 28}" r="27" fill="#f2c29b" stroke="#241a12" stroke-width="4" />
-        <path d="M ${x - 42} ${y + 52} Q ${x} ${y - 2} ${x + 42} ${y + 52} Z" fill="${colors[i]}" stroke="#241a12" stroke-width="4" />
-        <circle cx="${x - 9}" cy="${y - 32}" r="3.5" fill="#241a12" />
-        <circle cx="${x + 9}" cy="${y - 32}" r="3.5" fill="#241a12" />
-        <path d="M ${x - 10} ${y - 16} Q ${x} ${y - 8} ${x + 10} ${y - 16}" fill="none" stroke="#241a12" stroke-width="3" stroke-linecap="round" />
-        <text x="${x}" y="${y + 82}" text-anchor="middle" font-size="17" font-weight="800" fill="#241a12">חבר ${i + 1}</text>`;
-      const say = () => {
-        document.querySelectorAll('.friend').forEach(f => f.classList.remove('active'));
-        group.classList.add('active');
-        quote.textContent = quotes[i];
-      };
-      group.addEventListener('click', say);
-      group.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(); } });
-      g.appendChild(group);
-    });
-  </script>
-</body>
-</html>
+<div class="grid">
+<section class="card"><h3>🔥 סדר היום</h3><p>1. מדליקים מנגל ומתווכחים מי אחראי.<br>2. טועמים "רק לבדוק שזה מוכן".<br>3. פותחים שתייה וסוגרים שבוע.<br>4. צוחקים על אותו סיפור בפעם האלף.</p></section>
+<section class="card"><h3>🍖 התפריט הקבוע</h3><p>מה שעל האש, מה שבצד, ומה שמישהו הביא "במקרה". החוק היחיד: מי שאומר "אני מלא" מקבל עוד חתיכה.</p></section>
+<section class="card"><h3>📜 תקנון הפרלמנט</h3><p>אין פוליטיקה של עבודה. אין "אני רק קופץ לחמש דקות". יש צחוקים, יש חברים, ויש חמישי הבא.</p></section>
+</div>
+
+<section class="card vote"><h2>🗳️ הצבעת השבוע</h2><p>האם מותר לאכול מהמנגל לפני שכולם יושבים?</p>
+<button onclick="vote('אושר פה אחד: מותר, בתנאי שזה \"לטעימה\" 😋')">בעד</button>
+<button onclick="vote('ההצעה נפלה. אבל כולם יודעים שזה יקרה בכל זאת 😄')">נגד</button>
+<div id="result" style="margin-top:12px;font-weight:700"></div></section>
+
+<section class="card"><h2>😂 בדיחת הפרלמנט</h2><button onclick="joke()">תנו בדיחה</button><div id="joke"></div></section>
+
+<footer>נבנה בשביל החברים של יום חמישי. נתראה על האש 🔥</footer>
+</main><script>
+const quotes=["מי על המנגל השבוע?","עוד סיבוב, הפרלמנט אישר.","אני רק טועם. פעם שלישית.","סגור. חמישי הבא באותה שעה.","תכתבו בפרוטוקול: היה טעים.","רגע, יש לי סיפור.","ההחלטה התקבלה. עכשיו אוכלים."];
+const faces=["🧔","😎","🤠","😄","🧑‍🍳","🥸","😏"];const F=document.getElementById('friends');
+faces.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f;b.setAttribute('aria-label','חבר '+(i+1));b.onclick=()=>document.getElementById('quote').textContent='חבר '+(i+1)+': '+quotes[i];F.appendChild(b)});
+const jokes=["למה המנגל תמיד רגוע? כי הוא יודע לקחת דברים על אש קטנה.","מה אמר הפחם לחבר? בוא נדליק את הערב.","למה בפרלמנט אין שעון? כי חמישי בערב הזמן עוצר.","מה ההבדל בין ישיבת פרלמנט לישיבת עבודה? פה באמת מחליטים משהו: מה לאכול.","מי הכי חשוב בפרלמנט? מי שמביא את השתייה הקרה."];
+let ji=0;function joke(){document.getElementById('joke').textContent=jokes[ji++%jokes.length]}
+function vote(t){document.getElementById('result').textContent=t}
+function tick(){const now=new Date();let t=new Date(now);t.setHours(20,0,0,0);let add=(4-now.getDay()+7)%7;if(add===0&&now>t){if(now.getHours()<24){document.getElementById('when').textContent='🎉 הפרלמנט מתקיים עכשיו!';['d','h','m','s'].forEach(id=>document.getElementById(id).textContent='0');return}add=7}t.setDate(t.getDate()+add);let diff=t-now;const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;d.textContent=dd;h.textContent=hh;m.textContent=mm;s.textContent=ss;document.getElementById('when').textContent='יום חמישי בערב, '+t.toLocaleDateString('he-IL')}
+tick();setInterval(tick,1000);
+</script></body></html>
