@@ -25,6 +25,15 @@ button:active{transform:scale(.97)}
 .friends button{background:#ffffff18;font-size:34px;padding:10px 14px;border-radius:20px;color:#fff7e8}.friends .nm{display:block;font-size:15px;font-weight:700;margin-top:4px}
 footer{opacity:.65;margin-top:22px;font-size:14px}
 .vote button{margin:5px;background:#2f7d6d}
+.rsvp-names{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.rsvp-names button{background:#ffffff18;font-size:16px;padding:10px 16px}
+.rsvp-names button.sel{background:#e07a2f;outline:3px solid #fff7e8}
+.rsvp-big{font-size:24px;padding:16px 30px;margin:6px}
+#btnYes{background:#2f9e5f}#btnNo{background:#b03a2e}
+.rsvp-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;text-align:right;margin-top:16px}
+.rsvp-lists div{background:#00000044;border-radius:16px;padding:14px}
+.rsvp-lists h3{margin:0 0 8px}.rsvp-lists ul{margin:0;padding-inline-start:20px;line-height:1.7}
+.bar{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:#2f9e5f;width:0;transition:width .4s}
 </style></head><body><main>
 <div class="badge">🍖 הישיבה פתוחה · כל יום חמישי ב־21:00</div>
 <h1>הפרלמנט</h1>
@@ -43,10 +52,20 @@ footer{opacity:.65;margin-top:22px;font-size:14px}
 <section class="card"><h3>📜 תקנון הפרלמנט</h3><p>אין פוליטיקה של עבודה. אין "אני רק קופץ לחמש דקות". יש צחוקים, יש חברים, ויש חמישי הבא.</p></section>
 </div>
 
-<section class="card vote"><h2>🗳️ יאללה תנו בראש מי מגיע???</h2><p>הפרלמנט מגיע וניפגש בחמישי בשעה 21:00</p>
-<button onclick="vote('מגיעעעעעעעע 🔥 נתראה על האש!')">מגיעעעע</button>
-<button onclick="vote('לאאאאאא הפעםםםם 😄 אבל חמישי הבא אין תירוצים')">לא הפעם</button>
-<div id="result" style="margin-top:12px;font-weight:700"></div></section>
+<section class="card vote"><h2>🗳️ יאללה תנו בראש מי מגיע???</h2>
+<p>🥩🍟🥃 הפרלמנט מגיע וניפגש בחמישי בשעה 21:00<br>מה בתפריט: בשר אלכוהול ובעיקר חברים 🍺🥃🍹</p>
+<p style="font-weight:800">קודם בוחרים מי אתה, פאפוס:</p>
+<div class="rsvp-names" id="rsvpNames"></div>
+<button class="rsvp-big" id="btnYes" onclick="rsvp('yes')">מגיעעעעעעעע 🔥</button>
+<button class="rsvp-big" id="btnNo" onclick="rsvp('no')">לאאאאאא הפעםםםם 😭</button>
+<div id="result" style="margin-top:12px;font-weight:800;font-size:19px"></div>
+<div class="bar"><i id="rsvpBar"></i></div>
+<div class="rsvp-lists">
+<div><h3>🔥 מגיעים (<span id="cYes">–</span>)</h3><ul id="listYes"><li>טוען…</li></ul></div>
+<div><h3>😭 לא הפעם (<span id="cNo">–</span>)</h3><ul id="listNo"></ul></div>
+<div><h3>👀 עוד לא ענו (<span id="cPend">–</span>)</h3><ul id="listPend"></ul></div>
+</div>
+<p style="opacity:.75;font-size:14px">מתאפס לבד כל שבוע לחמישי הבא. מי שלא עונה, הפרלמנט רושם בפרוטוקול 📜</p></section>
 
 <section class="card"><h2>😂 בדיחת הפרלמנט</h2><button onclick="joke()">תנו בדיחה</button><div id="joke"></div></section>
 
@@ -57,7 +76,30 @@ const members=[["😎","מתן"],["🤠","Asaf Putin · פוטין"],["😄","As
 members.forEach((m,i)=>{const b=document.createElement('button');b.innerHTML=m[0]+(m[1]?'<span class="nm">'+m[1]+'</span>':'');b.setAttribute('aria-label',m[1]||'חבר');b.onclick=()=>document.getElementById('quote').textContent=(m[1]||'חבר')+': '+quotes[i];F.appendChild(b)});
 const jokes=["למה המנגל תמיד רגוע? כי הוא יודע לקחת דברים על אש קטנה.","מה אמר הפחם לחבר? בוא נדליק את הערב.","למה בפרלמנט אין שעון? כי חמישי בערב הזמן עוצר.","מה ההבדל בין ישיבת פרלמנט לישיבת עבודה? פה באמת מחליטים משהו: מה לאכול.","מי הכי חשוב בפרלמנט? מי שמביא את השתייה הקרה."];
 let ji=0;function joke(){document.getElementById('joke').textContent=jokes[ji++%jokes.length]}
-function vote(t){document.getElementById('result').textContent=t}
+const API='https://synology-virt.tempel-nunki.ts.net:10000/api/rsvp';
+let myId=localStorage.getItem('parliament-me')||'';
+const funnyYes=['מגיעעעעעעעע 🔥 נתראה על האש!','נרשם בפרוטוקול: מגיע! 🥩','הפרלמנט אישר. תביא תיאבון 🍺'];
+const funnyNo=['לאאאאאא הפעםםםם 😭 אבל חמישי הבא אין תירוצים','נרשם. הפאפוסים מאוכזבים 👀','דיייי מעדיף להתייבש בבית? טוב, הפעם סולחים'];
+function renderRsvp(st){
+ const box=document.getElementById('rsvpNames');box.innerHTML='';
+ st.members.forEach(m=>{const b=document.createElement('button');b.textContent=m.name+(m.status==='yes'?' ✅':m.status==='no'?' ❌':'');if(m.id===myId)b.className='sel';b.onclick=()=>{myId=m.id;localStorage.setItem('parliament-me',myId);renderRsvp(st);document.getElementById('result').textContent='שלום '+m.name+'! עכשיו תן בראש 👇'};box.appendChild(b)});
+ const fill=(id,list,empty)=>{document.getElementById(id).innerHTML=list.length?list.map(m=>'<li>'+m.name+'</li>').join(''):'<li style="opacity:.7">'+empty+'</li>'};
+ fill('listYes',st.members.filter(m=>m.status==='yes'),'עוד אף אחד?! תנו בראש');
+ fill('listNo',st.members.filter(m=>m.status==='no'),'אף אחד לא בורח 🎉');
+ fill('listPend',st.members.filter(m=>!m.status),'כולם ענו! הפרלמנט גאה 🥳');
+ cYes.textContent=st.counts.yes;cNo.textContent=st.counts.no;cPend.textContent=st.counts.pending;
+ document.getElementById('rsvpBar').style.width=(st.counts.yes/st.members.length*100)+'%';
+}
+async function loadRsvp(){try{const r=await fetch(API);renderRsvp(await r.json())}catch(e){document.getElementById('result').textContent='אופס, השרת של מתן לא עונה כרגע 😅 נסו שוב עוד רגע'}}
+async function rsvp(status){
+ if(!myId){document.getElementById('result').textContent='רגע רגע ✋ קודם בוחרים מי אתה למעלה';return}
+ document.getElementById('result').textContent='רושם בפרוטוקול… 📜';
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,status})});
+  if(!r.ok)throw 0;renderRsvp(await r.json());
+  const arr=status==='yes'?funnyYes:funnyNo;document.getElementById('result').textContent=arr[Math.floor(Math.random()*arr.length)];
+ }catch(e){document.getElementById('result').textContent='אופס, לא נרשם 😅 נסו שוב'}
+}
+loadRsvp();setInterval(loadRsvp,30000);
 function tick(){const now=new Date();let t=new Date(now);t.setHours(21,0,0,0);let add=(4-now.getDay()+7)%7;if(add===0&&now>t){if(now.getHours()<24){document.getElementById('when').textContent='🎉 הפרלמנט מתקיים עכשיו!';['d','h','m','s'].forEach(id=>document.getElementById(id).textContent='0');return}add=7}t.setDate(t.getDate()+add);let diff=t-now;const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;d.textContent=dd;h.textContent=hh;m.textContent=mm;s.textContent=ss;document.getElementById('when').textContent='יום חמישי 21:00, '+t.toLocaleDateString('he-IL')}
 tick();setInterval(tick,1000);
 </script></body></html>
