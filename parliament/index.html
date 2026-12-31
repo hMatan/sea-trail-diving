@@ -34,6 +34,18 @@ footer{opacity:.65;margin-top:22px;font-size:14px}
 .rsvp-lists div{background:#00000044;border-radius:16px;padding:14px}
 .rsvp-lists h3{margin:0 0 8px}.rsvp-lists ul{margin:0;padding-inline-start:20px;line-height:1.7}
 .bar{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:#2f9e5f;width:0;transition:width .4s}
+
+.game-hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-weight:800;margin:10px 0}
+.game-hud span{background:#00000055;border-radius:999px;padding:7px 14px}
+#arena{position:relative;height:430px;max-height:62vh;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#2b1608,#4a2410 70%,#1d0f06);border:1px solid #ffffff33;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+#arena:before{content:"🎸 🎶 🍺 🎶 🎸";position:absolute;top:8px;left:0;right:0;opacity:.35;font-size:22px;letter-spacing:8px}
+.drop{position:absolute;font-size:40px;line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 6px #0009);pointer-events:none}
+#tray{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:30px;background:#00000088;border:2px solid #e07a2f;border-radius:999px;padding:6px 22px;white-space:nowrap;pointer-events:none}
+#gameMsg{min-height:32px;font-size:20px;font-weight:800;margin-top:12px}
+#gameOverlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#00000066;padding:20px}
+#gameOverlay p{margin:0;font-size:19px;line-height:1.6;font-weight:700}
+.pop{position:absolute;font-weight:900;font-size:22px;transform:translate(-50%,-50%);pointer-events:none;animation:popUp .8s ease-out forwards;text-shadow:0 2px 4px #000}
+@keyframes popUp{to{transform:translate(-50%,-160%);opacity:0}}
 </style></head><body><main>
 <div class="badge">🍖 הישיבה פתוחה · כל יום חמישי ב־21:00</div>
 <h1>הפרלמנט</h1>
@@ -67,6 +79,17 @@ footer{opacity:.65;margin-top:22px;font-size:14px}
 </div>
 <p style="opacity:.75;font-size:14px">מתאפס לבד כל שבוע לחמישי הבא. מי שלא עונה, הפרלמנט רושם בפרוטוקול 📜</p></section>
 
+
+<section class="card" id="parliament-game"><h2>🎮 משחק הפרלמנט: תפוס את הערב!</h2>
+<p style="opacity:.9;line-height:1.6">30 שניות. מזיזים את המנגל עם האצבע או העכבר ותופסים 🍺🥩🍟🎸<br>אבל היזהרו מ־🥗 סלט, 💧 מים ו־📱 טלפון מהעבודה!</p>
+<div class="game-hud"><span>⭐ ניקוד: <b id="gScore">0</b></span><span>⏱️ זמן: <b id="gTime">30</b></span><span>🔥 קומבו: <b id="gCombo">0</b></span><span>🏆 שיא: <b id="gBest">0</b></span></div>
+<div id="arena" aria-label="משחק תפיסה">
+<div id="tray">🔥🍖🔥</div>
+<div id="gameOverlay"><p>שלום לכל הפאפוסים!!!!<br>מוכנים לתפוס את הערב? 🍺</p><button id="gStart" style="font-size:22px;padding:16px 34px">▶️ יאללה, מתחילים!</button></div>
+</div>
+<div id="gameMsg">מי שתופס סלט, שוטף כלים 😜</div>
+<button id="gMute" style="background:#ffffff22;font-size:15px;padding:9px 18px;margin-top:6px">🔊 צליל דולק</button>
+</section>
 <section class="card"><h2>😂 בדיחת הפרלמנט</h2><button onclick="joke()">תנו בדיחה</button><div id="joke"></div></section>
 
 <footer>נבנה בשביל החברים של יום חמישי. נתראה על האש 🔥</footer>
@@ -102,4 +125,71 @@ async function rsvp(status){
 loadRsvp();setInterval(loadRsvp,30000);
 function tick(){const now=new Date();let t=new Date(now);t.setHours(21,0,0,0);let add=(4-now.getDay()+7)%7;if(add===0&&now>t){if(now.getHours()<24){document.getElementById('when').textContent='🎉 הפרלמנט מתקיים עכשיו!';['d','h','m','s'].forEach(id=>document.getElementById(id).textContent='0');return}add=7}t.setDate(t.getDate()+add);let diff=t-now;const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;d.textContent=dd;h.textContent=hh;m.textContent=mm;s.textContent=ss;document.getElementById('when').textContent='יום חמישי 21:00, '+t.toLocaleDateString('he-IL')}
 tick();setInterval(tick,1000);
-</script></body></html>
+</script>
+<script>
+// Parliament catch game - no external assets
+(function(){
+const arena=document.getElementById('arena'),tray=document.getElementById('tray'),overlay=document.getElementById('gameOverlay');
+const elScore=document.getElementById('gScore'),elTime=document.getElementById('gTime'),elCombo=document.getElementById('gCombo'),elBest=document.getElementById('gBest'),msg=document.getElementById('gameMsg');
+const good=[['🍺',10,'בירה קרה! הפרלמנט מאשר 🍺'],['🥩',15,'בשר! זה לא סלט, זה אושר 🥩'],['🍟',10,'צ׳יפס חם, נרשם בפרוטוקול 🍟'],['🎸',20,'מוזיקה! כולם לשיר 🎸'],['🥃',15,'לחיים, פאפוס! 🥃'],['🍖',15,'עוד חתיכה? ברור שכן 🍖']];
+const bad=[['🥗',-15,'אוי לא, סלט! מי הביא את זה?! 🥗'],['💧',-10,'מים? בפרלמנט?! 💧'],['📱',-20,'טלפון מהעבודה! אין פוליטיקה של עבודה 📱']];
+let playing=false,score=0,combo=0,timeLeft=30,items=[],raf=0,last=0,spawnT=0,endAt=0,trayX=.5,muted=localStorage.getItem('parliament-game-muted')==='1';
+let best=+localStorage.getItem('parliament-game-best')||0;elBest.textContent=best;
+const muteBtn=document.getElementById('gMute');
+function paintMute(){muteBtn.textContent=muted?'🔇 צליל כבוי':'🔊 צליל דולק'}paintMute();
+muteBtn.onclick=()=>{muted=!muted;localStorage.setItem('parliament-game-muted',muted?'1':'0');paintMute()};
+let AC=null;
+function beep(f,d){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function hud(){elScore.textContent=score;elCombo.textContent=combo;elTime.textContent=Math.max(0,Math.ceil(timeLeft))}
+function moveTray(clientX){const r=arena.getBoundingClientRect();trayX=Math.min(.92,Math.max(.08,(clientX-r.left)/r.width));tray.style.left=(trayX*100)+'%'}
+arena.addEventListener('pointermove',e=>moveTray(e.clientX));
+arena.addEventListener('pointerdown',e=>moveTray(e.clientX));
+document.addEventListener('keydown',e=>{if(!playing)return;if(e.key==='ArrowLeft')trayX=Math.max(.08,trayX-.06);if(e.key==='ArrowRight')trayX=Math.min(.92,trayX+.06);tray.style.left=(trayX*100)+'%'});
+function pop(x,y,txt,color){const d=document.createElement('div');d.className='pop';d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';d.style.color=color;arena.appendChild(d);setTimeout(()=>d.remove(),820)}
+function spawn(){
+ const isBad=Math.random()<.24,arr=isBad?bad:good,it=arr[Math.floor(Math.random()*arr.length)];
+ const el=document.createElement('div');el.className='drop';el.textContent=it[0];arena.appendChild(el);
+ const elapsed=30-timeLeft;
+ items.push({el,x:.07+Math.random()*.86,y:-30,vy:150+Math.random()*90+elapsed*7,pts:it[1],text:it[2],bad:isBad,spin:(Math.random()-.5)*40,rot:0});
+}
+function end(){
+ playing=false;cancelAnimationFrame(raf);items.forEach(i=>i.el.remove());items=[];
+ const isBest=score>best;if(isBest){best=score;localStorage.setItem('parliament-game-best',best);elBest.textContent=best}
+ let verdict=score>=350?'אגדת פרלמנט! המנגל בוכה מהתרגשות 🔥':score>=220?'פאפוס מקצועי! עוד סיבוב? 🍺':score>=120?'לא רע, אבל הסלט כמעט תפס אותך 😜':'הפרלמנט דורש אימון חוזר בחמישי הבא 😭';
+ msg.textContent='נגמר! ניקוד '+score+(isBest?' — שיא חדש! 🏆':'')+' · '+verdict;
+ overlay.innerHTML='<p>🏁 ניקוד: '+score+(isBest?'<br>🏆 שיא חדש!':'<br>🏆 שיא: '+best)+'<br>'+verdict+'</p><button id="gAgain" style="font-size:22px;padding:16px 34px">🔁 עוד סיבוב, תנו בראש!</button>';
+ overlay.style.display='flex';document.getElementById('gAgain').onclick=start;
+ beep(660,.15);setTimeout(()=>beep(880,.2),160);
+}
+function loop(ts){
+ if(!playing)return;
+ const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+ timeLeft=(endAt-Date.now())/1000;hud();
+ if(timeLeft<=0){timeLeft=0;hud();end();return}
+ spawnT-=dt;const elapsed=30-timeLeft;
+ if(spawnT<=0){spawn();spawnT=Math.max(.32,.72-elapsed*.013)}
+ const W=arena.clientWidth,H=arena.clientHeight,trayY=H-48;
+ items=items.filter(i=>{
+  i.y+=i.vy*dt;i.rot+=i.spin*dt;
+  i.el.style.left=(i.x*W)+'px';i.el.style.top=i.y+'px';i.el.style.transform='translate(-50%,-50%) rotate('+i.rot+'deg)';
+  if(i.y>trayY-18&&i.y<trayY+26&&Math.abs(i.x-trayX)<.13){
+   i.el.remove();
+   if(i.bad){score=Math.max(0,score+i.pts);combo=0;msg.textContent=i.text;pop(i.x*W,trayY-30,i.pts,'#ff8a7a');beep(160,.22)}
+   else{combo++;const bonus=combo>=5?5:0;score+=i.pts+bonus;msg.textContent=combo>=8?'קומבו '+combo+'! הפאפוסים משתוללים 🔥':i.text;pop(i.x*W,trayY-30,'+'+(i.pts+bonus),'#ffd97a');beep(440+combo*30,.1)}
+   hud();return false;
+  }
+  if(i.y>H+40){i.el.remove();if(!i.bad&&combo>0){combo=0;msg.textContent='אופס, נפל! הפרלמנט רושם בפרוטוקול 📜';hud()}return false}
+  return true;
+ });
+ raf=requestAnimationFrame(loop);
+}
+function start(){
+ items.forEach(i=>i.el.remove());items=[];score=0;combo=0;timeLeft=30;spawnT=0;playing=true;
+ overlay.style.display='none';msg.textContent='תופסים בירות ובשר, בורחים מהסלט! 🍺🥩';hud();
+ endAt=Date.now()+30000;last=performance.now();beep(523,.12);
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+document.getElementById('gStart').onclick=start;hud();
+})();
+</script>
+</body></html>
