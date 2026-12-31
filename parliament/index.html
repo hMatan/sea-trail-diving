@@ -22,13 +22,13 @@ button{background:#e07a2f;color:#fff;border:0;border-radius:999px;padding:13px 2
 button:active{transform:scale(.97)}
 #quote,#joke{min-height:30px;font-size:20px;font-weight:700;margin-top:14px}
 .friends{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:44px}
-.friends button{background:#ffffff18;font-size:40px;padding:10px 14px;border-radius:20px}
+.friends button{background:#ffffff18;font-size:34px;padding:10px 14px;border-radius:20px;color:#fff7e8}.friends .nm{display:block;font-size:15px;font-weight:700;margin-top:4px}
 footer{opacity:.65;margin-top:22px;font-size:14px}
 .vote button{margin:5px;background:#2f7d6d}
 </style></head><body><main>
-<div class="badge">🍖 הישיבה פתוחה · כל יום חמישי בערב</div>
+<div class="badge">🍖 הישיבה פתוחה · כל יום חמישי ב־21:00</div>
 <h1>הפרלמנט</h1>
-<p class="sub">חברים. מנגל אחד. שתייה קרה. וכל ההחלטות החשובות באמת מתקבלות על בטן מלאה.</p>
+<p class="sub">🥳🥳🥳 שלום לכל הפאפוסים!!!!<br>חברים. מנגל אחד. שתייה קרה. וכל ההחלטות החשובות באמת מתקבלות על בטן מלאה.</p>
 
 <section class="card"><h2>⏳ כמה נשאר לפרלמנט הבא?</h2>
 <div class="count"><div><b id="d">–</b><span>ימים</span></div><div><b id="h">–</b><span>שעות</span></div><div><b id="m">–</b><span>דקות</span></div><div><b id="s">–</b><span>שניות</span></div></div>
@@ -39,13 +39,13 @@ footer{opacity:.65;margin-top:22px;font-size:14px}
 
 <div class="grid">
 <section class="card"><h3>🔥 סדר היום</h3><p>1. מדליקים מנגל ומתווכחים מי אחראי.<br>2. טועמים "רק לבדוק שזה מוכן".<br>3. פותחים שתייה וסוגרים שבוע.<br>4. צוחקים על אותו סיפור בפעם האלף.</p></section>
-<section class="card"><h3>🍖 התפריט הקבוע</h3><p>מה שעל האש, מה שבצד, ומה שמישהו הביא "במקרה". החוק היחיד: מי שאומר "אני מלא" מקבל עוד חתיכה.</p></section>
+<section class="card"><h3>🍖 התפריט הקבוע</h3><p>מה בתפריט: בשר אלכוהול ובעיקר חברים 🍺🥃🍹<br>החוק היחיד: מי שאומר "אני מלא" מקבל עוד חתיכה.</p></section>
 <section class="card"><h3>📜 תקנון הפרלמנט</h3><p>אין פוליטיקה של עבודה. אין "אני רק קופץ לחמש דקות". יש צחוקים, יש חברים, ויש חמישי הבא.</p></section>
 </div>
 
-<section class="card vote"><h2>🗳️ הצבעת השבוע</h2><p>האם מותר לאכול מהמנגל לפני שכולם יושבים?</p>
-<button onclick="vote('אושר פה אחד: מותר, בתנאי שזה \"לטעימה\" 😋')">בעד</button>
-<button onclick="vote('ההצעה נפלה. אבל כולם יודעים שזה יקרה בכל זאת 😄')">נגד</button>
+<section class="card vote"><h2>🗳️ יאללה תנו בראש מי מגיע???</h2><p>הפרלמנט מגיע וניפגש בחמישי בשעה 21:00</p>
+<button onclick="vote('מגיעעעעעעעע 🔥 נתראה על האש!')">מגיעעעע</button>
+<button onclick="vote('לאאאאאא הפעםםםם 😄 אבל חמישי הבא אין תירוצים')">לא הפעם</button>
 <div id="result" style="margin-top:12px;font-weight:700"></div></section>
 
 <section class="card"><h2>😂 בדיחת הפרלמנט</h2><button onclick="joke()">תנו בדיחה</button><div id="joke"></div></section>
@@ -53,11 +53,11 @@ footer{opacity:.65;margin-top:22px;font-size:14px}
 <footer>נבנה בשביל החברים של יום חמישי. נתראה על האש 🔥</footer>
 </main><script>
 const quotes=["מי על המנגל השבוע?","עוד סיבוב, הפרלמנט אישר.","אני רק טועם. פעם שלישית.","סגור. חמישי הבא באותה שעה.","תכתבו בפרוטוקול: היה טעים.","רגע, יש לי סיפור.","ההחלטה התקבלה. עכשיו אוכלים."];
-const faces=["🧔","😎","🤠","😄","🧑‍🍳","🥸","😏"];const F=document.getElementById('friends');
-faces.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f;b.setAttribute('aria-label','חבר '+(i+1));b.onclick=()=>document.getElementById('quote').textContent='חבר '+(i+1)+': '+quotes[i];F.appendChild(b)});
+const members=[["😎","מתן"],["🤠","Asaf Putin · פוטין"],["😄","Asaf Samuel"],["🧔","Avi"],["🥸","Avihay Shindelman · הטחון"],["🧑‍🍳","Bar Faibish · אוזה"],["😏",""]];const F=document.getElementById('friends');
+members.forEach((m,i)=>{const b=document.createElement('button');b.innerHTML=m[0]+(m[1]?'<span class="nm">'+m[1]+'</span>':'');b.setAttribute('aria-label',m[1]||'חבר');b.onclick=()=>document.getElementById('quote').textContent=(m[1]||'חבר')+': '+quotes[i];F.appendChild(b)});
 const jokes=["למה המנגל תמיד רגוע? כי הוא יודע לקחת דברים על אש קטנה.","מה אמר הפחם לחבר? בוא נדליק את הערב.","למה בפרלמנט אין שעון? כי חמישי בערב הזמן עוצר.","מה ההבדל בין ישיבת פרלמנט לישיבת עבודה? פה באמת מחליטים משהו: מה לאכול.","מי הכי חשוב בפרלמנט? מי שמביא את השתייה הקרה."];
 let ji=0;function joke(){document.getElementById('joke').textContent=jokes[ji++%jokes.length]}
 function vote(t){document.getElementById('result').textContent=t}
-function tick(){const now=new Date();let t=new Date(now);t.setHours(20,0,0,0);let add=(4-now.getDay()+7)%7;if(add===0&&now>t){if(now.getHours()<24){document.getElementById('when').textContent='🎉 הפרלמנט מתקיים עכשיו!';['d','h','m','s'].forEach(id=>document.getElementById(id).textContent='0');return}add=7}t.setDate(t.getDate()+add);let diff=t-now;const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;d.textContent=dd;h.textContent=hh;m.textContent=mm;s.textContent=ss;document.getElementById('when').textContent='יום חמישי בערב, '+t.toLocaleDateString('he-IL')}
+function tick(){const now=new Date();let t=new Date(now);t.setHours(21,0,0,0);let add=(4-now.getDay()+7)%7;if(add===0&&now>t){if(now.getHours()<24){document.getElementById('when').textContent='🎉 הפרלמנט מתקיים עכשיו!';['d','h','m','s'].forEach(id=>document.getElementById(id).textContent='0');return}add=7}t.setDate(t.getDate()+add);let diff=t-now;const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;d.textContent=dd;h.textContent=hh;m.textContent=mm;s.textContent=ss;document.getElementById('when').textContent='יום חמישי 21:00, '+t.toLocaleDateString('he-IL')}
 tick();setInterval(tick,1000);
 </script></body></html>
